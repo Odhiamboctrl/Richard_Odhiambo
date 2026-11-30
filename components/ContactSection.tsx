@@ -92,7 +92,6 @@ export default function ContactSection() {
 
       <div className="relative ro-container flex flex-wrap justify-between gap-3 border-t border-white/14 pt-6 pb-10 text-[14px] text-ink-100">
         <span>{footer.line}</span>
-        <span>{footer.credit}</span>
       </div>
     </section>
   );

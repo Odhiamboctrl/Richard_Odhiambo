@@ -215,7 +215,6 @@ export const contact = {
 
 export const footer = {
   line: "Richard Odhiambo, AI engineer in Nairobi.",
-  credit: "Designed with Claude, built with Claude Code.",
   backHome: "Back to home",
 };
 

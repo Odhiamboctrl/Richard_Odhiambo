@@ -24,6 +24,8 @@ const REMOVED = new Set([
   "Built for financial services",
   "TensorFlow and PyTorch",
   "Python and SQL",
+  // Footer credit line, removed at Richard's request (2026-11-30).
+  "Designed with Claude, built with Claude Code.",
 ]);
 // Non-copy values in the design data.
 const IGNORE = [/\.dc\.html/, /^#[0-9a-f]{3,8}$/i, /^(org|risk|est|ai|flyrank|kra|alhp|kemri)$/];
