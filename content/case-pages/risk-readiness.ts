@@ -5,6 +5,7 @@ export const page: CasePage = {
   slug: "risk-readiness",
   key: "risk",
   navLabel: "Risk and readiness",
+  docTitle: "Case study: Presales risk and readiness",
   accent: "#ffcb99",
   eyebrow: "Case study: agents and evals",
   title: "Presales risk and readiness, grounded in evidence",

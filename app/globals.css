@@ -243,7 +243,9 @@
 .ro-rise {
   animation: ro-rise 60s linear infinite;
 }
-/* Off-screen ambience pauses (toggled by IntersectionObserver) */
+/* Ambience pauses until the page is idle (ro-idle) and while off-screen (ro-paused) */
+.ro-idle,
+.ro-idle *,
 .ro-paused,
 .ro-paused * {
   animation-play-state: paused !important;

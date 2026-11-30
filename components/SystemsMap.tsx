@@ -38,7 +38,7 @@ export default function SystemsMap() {
                 <span className={`size-2 rounded-full ${on ? "bg-z-teal" : "bg-ink-300"}`} />
                 {s.name}
               </span>
-              <span className="text-[13px] text-ink-500">{s.kind}</span>
+              <span className={`text-[13px] ${on ? "text-ink-700" : "text-ink-500"}`}>{s.kind}</span>
             </button>
           );
         })}

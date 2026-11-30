@@ -4,6 +4,8 @@ export type CasePage = {
   key: string;
   /** Label in the case-study nav */
   navLabel: string;
+  /** Browser tab title, from the design <title> */
+  docTitle: string;
   /** Hero flow path and two pulse nodes */
   accent: string;
   eyebrow: string;

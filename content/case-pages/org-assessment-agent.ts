@@ -5,6 +5,7 @@ export const page: CasePage = {
   slug: "org-assessment-agent",
   key: "org",
   navLabel: "Org assessment",
+  docTitle: "Case study: Salesforce org assessment agent",
   accent: "#62d7b8",
   eyebrow: "Case study: agents, MCP and evals",
   title: "A Salesforce org assessment agent that traces every figure",

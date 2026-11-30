@@ -9,7 +9,8 @@
     "format": "prettier --write .",
     "serve": "node scripts/serve-out.mjs",
     "test": "playwright test",
-    "verify:copy": "node scripts/verify-copy.mjs"
+    "verify:copy": "node scripts/verify-copy.mjs",
+    "postbuild": "node scripts/flatten-segments.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

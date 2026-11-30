@@ -25,7 +25,22 @@ export default function AmbienceController({
       el.classList.toggle("ro-paused", !entry.isIntersecting);
     });
     io.observe(el);
-    return () => io.disconnect();
+
+    // Hold the ambient animations (SVG dash flows repaint every frame) until the page is idle
+    // after load, so they don't compete with hydration and the first paint.
+    let idle = 0;
+    const start = () => {
+      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+      idle = ric(() => el.classList.remove("ro-idle"), { timeout: 1500 });
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("load", start);
+      window.cancelIdleCallback?.(idle);
+    };
   }, []);
 
   usePointer(({ x, y, inside }) => {
@@ -47,7 +62,7 @@ export default function AmbienceController({
     <div
       ref={root}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="ro-idle pointer-events-none absolute inset-0 overflow-hidden"
       style={{ ["--hx" as string]: `${glow.x}px`, ["--hy" as string]: `${glow.y}px` }}
     >
       {children}

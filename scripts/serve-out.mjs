@@ -1,11 +1,12 @@
 // Zero-dependency static server for `out/` that mimics GitHub Pages:
 // serves the export under NEXT_PUBLIC_BASE_PATH, resolves `dir/` to `dir/index.html`,
-// redirects `dir` to `dir/`, and falls back to `404.html` with status 404.
+// redirects `dir` to `dir/`, falls back to `404.html` with status 404, gzips text and caches 10 min.
 // Usage: node scripts/serve-out.mjs [port]
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
+import { createGzip } from "node:zlib";
 
 const ROOT = resolve("out");
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
@@ -37,9 +38,20 @@ async function fileAt(path) {
   }
 }
 
+// Like GitHub Pages: gzip text responses and cache for 10 minutes.
+const COMPRESSIBLE = /^(text\/|application\/(json|xml)|image\/svg)/;
+
 function send(res, status, path) {
-  res.writeHead(status, { "Content-Type": TYPES[extname(path)] || "application/octet-stream" });
-  createReadStream(path).pipe(res);
+  const type = TYPES[extname(path)] || "application/octet-stream";
+  const gzip = COMPRESSIBLE.test(type) && /\bgzip\b/.test(res.req.headers["accept-encoding"] || "");
+  res.writeHead(status, {
+    "Content-Type": type,
+    "Cache-Control": "max-age=600",
+    Vary: "Accept-Encoding",
+    ...(gzip ? { "Content-Encoding": "gzip" } : {}),
+  });
+  const stream = createReadStream(path);
+  (gzip ? stream.pipe(createGzip()) : stream).pipe(res);
 }
 
 createServer(async (req, res) => {

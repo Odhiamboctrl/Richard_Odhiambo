@@ -5,6 +5,7 @@ export const page: CasePage = {
   slug: "estimation-app",
   key: "est",
   navLabel: "Estimator",
+  docTitle: "Case study: Estimation application",
   accent: "#a5c6ff",
   eyebrow: "Case study: data and MCP",
   title: "An estimation app built on how past projects actually ran",

@@ -7,7 +7,8 @@ import { consoleCopy } from "@/content/site";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 
 const KIND_COLOR: Record<StepKind, string> = {
-  plan: "#9fb6b7",
+  // Design used #9fb6b7 (3.97:1 on the step background); ink-100 keeps it grey and passes 4.5:1.
+  plan: "#d6e4e4",
   tool: "#a5c6ff",
   compute: "#ffffff",
   eval: "#62d7b8",
