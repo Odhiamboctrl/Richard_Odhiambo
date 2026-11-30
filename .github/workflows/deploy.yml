@@ -1,6 +1,6 @@
 # Builds and tests the static Next.js export on every push; deploys to GitHub Pages from main only.
 # One-time setup: Settings > Pages > Source = GitHub Actions.
-# Optional: repository variable NEXT_PUBLIC_FORMSPREE_ID for the contact form.
+# Contact form ID comes from .env.production; a repository variable NEXT_PUBLIC_FORMSPREE_ID overrides it.
 
 name: Build and deploy
 
@@ -10,14 +10,16 @@ on:
 
 permissions:
   contents: read
+  pages: read # configure-pages reads the Pages site settings
 
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  # Project site path. configure-pages reports the same value on main; branch builds use this
-  # directly so they work before Pages is enabled. Set to "" for a custom domain.
+  # Project site path for branch builds (configure-pages only runs on main, so branch builds work
+  # before Pages is enabled). On main the value from configure-pages wins, including "" for a
+  # custom domain.
   BASE_PATH_FALLBACK: /${{ github.event.repository.name }}
 
 jobs:
@@ -38,8 +40,17 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6
 
-      - name: Resolve base path
-        run: echo "NEXT_PUBLIC_BASE_PATH=${{ steps.pages.outputs.base_path || env.BASE_PATH_FALLBACK }}" >> "$GITHUB_ENV"
+      - name: Resolve base path and form ID
+        env:
+          PAGES_OUTCOME: ${{ steps.pages.outcome }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          FORMSPREE_VAR: ${{ vars.NEXT_PUBLIC_FORMSPREE_ID }}
+        run: |
+          if [ "$PAGES_OUTCOME" = "success" ]; then base="$PAGES_BASE_PATH"; else base="$BASE_PATH_FALLBACK"; fi
+          echo "NEXT_PUBLIC_BASE_PATH=$base" >> "$GITHUB_ENV"
+          echo "Base path: ${base:-(none)}"
+          # Only override .env.production when the repository variable is set.
+          if [ -n "$FORMSPREE_VAR" ]; then echo "NEXT_PUBLIC_FORMSPREE_ID=$FORMSPREE_VAR" >> "$GITHUB_ENV"; fi
 
       - name: Install dependencies
         run: npm ci
@@ -49,8 +60,6 @@ jobs:
 
       - name: Build static export
         run: npm run build
-        env:
-          NEXT_PUBLIC_FORMSPREE_ID: ${{ vars.NEXT_PUBLIC_FORMSPREE_ID || 'mdegrlnn' }}
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium

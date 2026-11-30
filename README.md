@@ -62,12 +62,12 @@ GitHub Actions: `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pa
 
 ### Contact form
 
-The form posts to Formspree form `mdegrlnn`. The ID is public and is committed in `.env.production`, and the workflow uses it as a fallback. To change it, set a repository variable `NEXT_PUBLIC_FORMSPREE_ID` (**Settings → Secrets and variables → Actions → Variables**). If no ID is set, the form is hidden and only email, LinkedIn and the CV show.
+The form posts to Formspree form `mdegrlnn`. The ID is public and lives in `.env.production`. To use a different form, set a repository variable `NEXT_PUBLIC_FORMSPREE_ID` (**Settings → Secrets and variables → Actions → Variables**), which overrides the file. To hide the form, delete the line from `.env.production` and leave the variable unset: the section then shows only email, LinkedIn and the CV.
 
 ### Custom domain (optional)
 
 1. Add `public/CNAME` containing the domain, and point the domain's DNS at GitHub Pages.
-2. In the workflow's **Resolve base path** step, write an empty value: `echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"`.
+2. Nothing to change in the workflow: on `main` it takes the base path from `configure-pages`, which is empty for a custom domain.
 3. Change `site.url` in `content/site.ts` to the new origin (it drives canonical URLs, the sitemap and OG tags).
 
 ## Supplied assets

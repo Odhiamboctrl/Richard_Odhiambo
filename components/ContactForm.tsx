@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contact, site } from "@/content/site";
 
 const copy = contact.form;
@@ -13,6 +13,17 @@ type Status = "idle" | "sending" | "sent" | "error";
 /** Posts to Formspree. Rendered only when NEXT_PUBLIC_FORMSPREE_ID is set at build time. */
 export default function ContactForm({ formId }: { formId: string }) {
   const [status, setStatus] = useState<Status>("idle");
+  const sentHeading = useRef<HTMLHeadingElement>(null);
+  const nameField = useRef<HTMLInputElement>(null);
+  const returning = useRef(false);
+
+  useEffect(() => {
+    if (status === "sent") sentHeading.current?.focus();
+    else if (status === "idle" && returning.current) {
+      returning.current = false;
+      nameField.current?.focus();
+    }
+  }, [status]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,12 +45,19 @@ export default function ContactForm({ formId }: { formId: string }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex min-h-[380px] flex-col justify-center gap-3">
-        <h3 className="m-0 text-[26px] font-medium">{copy.sentTitle}</h3>
+      <div className="flex min-h-[380px] flex-col justify-center gap-3">
+        {/* Focus moves here on success so keyboard users don't land at the top of the page,
+            and screen readers read the confirmation. */}
+        <h3 ref={sentHeading} tabIndex={-1} className="m-0 text-[26px] font-medium focus:outline-none">
+          {copy.sentTitle}
+        </h3>
         <p className="m-0 text-ink-700">{copy.sentBody}</p>
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            returning.current = true;
+            setStatus("idle");
+          }}
           className="min-h-11 self-start rounded-full border border-border-strong bg-white px-5 font-medium hover:bg-z-surface-tint"
         >
           {copy.sendAnother}
@@ -52,7 +70,7 @@ export default function ContactForm({ formId }: { formId: string }) {
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <label className={label}>
         {copy.name}
-        <input type="text" name="name" autoComplete="name" required className={field} />
+        <input ref={nameField} type="text" name="name" autoComplete="name" required className={field} />
       </label>
       <label className={label}>
         {copy.email}

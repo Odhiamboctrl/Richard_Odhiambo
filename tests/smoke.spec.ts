@@ -135,7 +135,9 @@ test("contact form posts to Formspree and shows success", async ({ page }) => {
   await page.getByLabel("Email address").fill("test@example.com");
   await page.getByLabel("Your message").fill("Hello");
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByRole("heading", { name: "Message sent" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Message sent" })).toBeFocused();
+  await page.getByRole("button", { name: "Send another" }).click();
+  await expect(page.getByLabel("Your name")).toBeFocused();
 });
 
 test("contact form failure offers the email address", async ({ page }) => {
@@ -155,6 +157,18 @@ test.describe("reduced motion", () => {
     await expect(page.locator("#agent-run-panel li.ro-step")).toHaveCount(7);
     const anim = await page.locator(".ro-marq").evaluate((e) => getComputedStyle(e).animationName);
     expect(anim).toBe("none");
+  });
+
+  test("static marquee shows every fact at 375px", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("./");
+    const items = page.locator(".ro-marq > li:not([aria-hidden])");
+    await expect(items).toHaveCount(8);
+    for (const li of await items.all()) {
+      const box = await li.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+    }
   });
 });
 

@@ -5,7 +5,7 @@
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { createGzip } from "node:zlib";
 
 const ROOT = resolve("out");
@@ -54,9 +54,18 @@ function send(res, status, path) {
   (gzip ? stream.pipe(createGzip()) : stream).pipe(res);
 }
 
-createServer(async (req, res) => {
+createServer((req, res) => {
+  handle(req, res).catch(() => {
+    if (!res.headersSent) res.writeHead(400);
+    res.end();
+  });
+}).listen(PORT, () => {
+  console.log(`Serving ${ROOT} at http://localhost:${PORT}${BASE}/`);
+});
+
+async function handle(req, res) {
   const url = new URL(req.url, "http://localhost");
-  let pathname = decodeURIComponent(url.pathname);
+  let pathname = decodeURIComponent(url.pathname); // throws on malformed input -> 400
 
   if (BASE && !(pathname === BASE || pathname.startsWith(`${BASE}/`))) {
     const notFound = join(ROOT, "404.html");
@@ -65,7 +74,7 @@ createServer(async (req, res) => {
   pathname = pathname.slice(BASE.length) || "/";
 
   const target = normalize(join(ROOT, pathname));
-  if (!target.startsWith(ROOT)) return res.writeHead(403).end();
+  if (target !== ROOT && !target.startsWith(ROOT + sep)) return res.writeHead(403).end();
 
   const direct = pathname.endsWith("/") ? null : await fileAt(target);
   if (direct) return send(res, 200, direct);
@@ -73,7 +82,7 @@ createServer(async (req, res) => {
   const index = await fileAt(join(target, "index.html"));
   if (index) {
     if (!pathname.endsWith("/")) {
-      res.writeHead(301, { Location: `${BASE}${pathname}/${url.search}` });
+      res.writeHead(301, { Location: `${BASE}${encodeURI(pathname)}/${url.search}` });
       return res.end();
     }
     return send(res, 200, index);
@@ -81,6 +90,4 @@ createServer(async (req, res) => {
 
   const notFound = join(ROOT, "404.html");
   return (await fileAt(notFound)) ? send(res, 404, notFound) : res.writeHead(404).end();
-}).listen(PORT, () => {
-  console.log(`Serving ${ROOT} at http://localhost:${PORT}${BASE}/`);
-});
+}

@@ -230,6 +230,11 @@
 .ro-marq {
   animation: ro-marq 48s linear infinite;
 }
+/* Readers can stop the strip by hovering it or focusing inside it. */
+.ro-marq:hover,
+:focus-within > .ro-marq {
+  animation-play-state: paused;
+}
 .ro-cursor {
   animation: ro-blink 1s steps(1) infinite;
 }
@@ -278,5 +283,17 @@
   .ro-ring,
   .ro-parallax {
     transition: none !important;
+  }
+  /* Static marquee: show every fact once, wrapped, instead of a clipped single row. */
+  .ro-marq {
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 32px;
+    white-space: normal;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+  .ro-marq > [aria-hidden="true"] {
+    display: none;
   }
 }
