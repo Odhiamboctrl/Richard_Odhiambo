@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { casePages } from "@/content/case-pages";
 import { caseStudyCopy, nav, navCta, site } from "@/content/site";
+import { withBasePath } from "@/lib/paths";
 
 const linkBase = "py-2.5 text-z-dark-green no-underline hover:text-z-dark-teal";
 const cta =
@@ -16,9 +17,15 @@ export default function SiteHeader({ current }: { current?: string }) {
           href={onHome ? "#top" : "/"}
           className="flex items-center gap-3 text-z-dark-green no-underline hover:text-z-dark-green"
         >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-z-dark-green text-[16px] font-semibold text-white">
-            {site.initials}
-          </span>
+          {/* Logo: Richard's photo in the 40px tile (decorative; the name sits beside it). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={withBasePath("/images/richard-avatar.jpg")}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 rounded-xl bg-z-dark-green object-cover"
+          />
           <span className="flex flex-col leading-[1.2]">
             <span className="text-[16px] font-semibold">{site.name}</span>
             <span className="text-[13px] text-ink-500">{site.role}</span>

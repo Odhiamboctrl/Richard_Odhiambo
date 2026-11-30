@@ -18,10 +18,10 @@ export default function About() {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={withBasePath("/images/richard-portrait.jpg")}
-            srcSet={`${withBasePath("/images/richard-portrait-480.jpg")} 480w, ${withBasePath("/images/richard-portrait.jpg")} 864w`}
+            srcSet={`${withBasePath("/images/richard-portrait-480.jpg")} 480w, ${withBasePath("/images/richard-portrait.jpg")} 700w`}
             sizes="(max-width: 760px) 100vw, 400px"
-            width={864}
-            height={1080}
+            width={700}
+            height={875}
             alt={about.portraitAlt}
             loading="lazy"
             decoding="async"

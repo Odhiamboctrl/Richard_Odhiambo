@@ -2,6 +2,7 @@
 
 export const site = {
   name: "Richard Odhiambo",
+  /** Shown in the favicon; the header logo is now the photo (Richard, 2026-11-30). */
   initials: "RO",
   role: "AI Engineer",
   title: "Richard Odhiambo, AI Engineer",
