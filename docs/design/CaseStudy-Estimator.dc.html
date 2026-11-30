@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study: Estimation application</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#185f60;text-underline-offset:3px}a:hover{color:#27bbaf}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #27bbaf;outline-offset:2px}
+@media (pointer:fine){.ro-root,.ro-root *{cursor:none !important}}
+@media (pointer:coarse){.ro-cur{display:none}}
+.ro-ring{transition:transform .18s cubic-bezier(.2,.8,.2,1),width .22s,height .22s,background .22s}
+@keyframes ro-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ro-flow{to{stroke-dashoffset:-200}}
+@keyframes ro-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ro-rise{to{transform:translateY(-50%)}}
+.ro-fade{animation:ro-in .42s cubic-bezier(.2,.8,.2,1) both}
+.ro-flow{stroke-dasharray:6 18;animation:ro-flow 6s linear infinite}
+.ro-pulse{animation:ro-pulse 2.8s ease-in-out infinite}
+.ro-rise{animation:ro-rise 60s linear infinite}
+.ro-dots{background-image:radial-gradient(rgba(98,215,184,.16) 1px,transparent 1.2px);background-size:26px 26px}
+.ro-dots-light{background-image:radial-gradient(rgba(28,74,77,.10) 1px,transparent 1.2px);background-size:26px 26px}
+@media (prefers-reduced-motion:reduce){.ro-fade,.ro-flow,.ro-pulse,.ro-rise{animation:none}.ro-ring{transition:none}}
+</style>
+</helmet>
+<div class="ro-root" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="background: #ffffff; color: #1c4a4d; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100%">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(28,74,77,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1c4a4d">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #1c4a4d; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">RO</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 600; font-size: 16px">Richard Odhiambo</span><span style="font-size: 13px; color: #567a7c">AI Engineer</span></span>
+</a>
+<nav aria-label="Case studies" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; font-size: 15px">
+<sc-for list="{{navCases}}" as="n" hint-placeholder-count="3">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="padding: 10px 0; text-decoration: none; color: #1c4a4d; font-weight: {{n.weight}}; border-bottom: 2px solid {{n.line}}">{{n.label}}</a>
+</sc-for>
+<a href="Main.dc.html#contact" style="color: #ffffff; background: #1c4a4d; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 500">Get in touch</a>
+</nav>
+</div>
+</header>
+
+<section id="hero" style="position: relative; overflow: hidden; background: #0b1f20; color: #ffffff">
+<div aria-hidden="true" class="ro-dots" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-around; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 2.1; color: rgba(176,238,211,0.12); overflow: hidden">
+<ul class="ro-rise" style="list-style: none; margin: 0; padding: 0; white-space: nowrap"><sc-for list="{{codeA}}" as="l" hint-placeholder-count="8"><li>{{l.t}}</li></sc-for></ul>
+<ul class="ro-rise" style="list-style: none; margin: -160px 0 0; padding: 0; white-space: nowrap; animation-duration: 72s"><sc-for list="{{codeB}}" as="l" hint-placeholder-count="8"><li>{{l.t}}</li></sc-for></ul>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: -30px; pointer-events: none; transform: translate({{px}}px, {{py}}px); transition: transform .4s cubic-bezier(.2,.8,.2,1)">
+<svg width="100%" height="100%" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+<path d="M860 90L1020 170L1180 110L1340 210M1020 170L1060 330L1240 380L1340 210M1060 330L920 450L1120 520L1240 380M920 450L760 380L860 90" stroke="rgba(98,215,184,0.22)" stroke-width="1" fill="none"></path>
+<path class="ro-flow" d="M760 380L920 450L1060 330L1020 170L1180 110L1340 210L1240 380L1120 520" stroke="{{accent}}" stroke-width="1.5" fill="none" opacity="0.7"></path>
+<circle cx="860" cy="90" r="4" fill="#62d7b8"></circle><circle class="ro-pulse" cx="1020" cy="170" r="6" fill="{{accent}}"></circle><circle cx="1180" cy="110" r="4" fill="#ffcb99"></circle><circle cx="1340" cy="210" r="5" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="1060" cy="330" r="6" fill="#27bbaf" style="animation-delay: .9s"></circle><circle cx="1240" cy="380" r="4" fill="#62d7b8"></circle><circle cx="920" cy="450" r="4" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="1120" cy="520" r="4" fill="{{accent}}" style="animation-delay: 1.5s"></circle><circle cx="760" cy="380" r="3" fill="#62d7b8"></circle>
+</svg>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(480px circle at {{hx}}px {{hy}}px, rgba(39,187,175,0.16), transparent 70%)"></div>
+<div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px) 104px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<a href="Main.dc.html#case-studies" style="align-self: flex-start; color: #b0eed3; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">All case studies</a>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b0eed3">{{eyebrow}}</p>
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.02em; max-width: 20ch; text-wrap: balance; color: #ffffff">{{title}}</h1>
+<p style="margin: 0; font-size: 19px; color: #d6e4e4; max-width: 38rem">{{lead}}</p>
+</div>
+<dl style="flex: 1 1 300px; margin: 0; padding: 24px 26px; border-radius: 20px; background: rgba(28,74,77,0.85); border: 1px solid rgba(98,215,184,0.25); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; font-size: 16px">
+<sc-for list="{{meta}}" as="m" hint-placeholder-count="4">
+<div><dt style="color: #9fb6b7; font-size: 14px">{{m.k}}</dt><dd style="margin: 2px 0 0; font-weight: 500">{{m.v}}</dd></div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section style="background: #e8f7f6; border-bottom: 1px solid rgba(28,74,77,0.08)">
+<ul style="list-style: none; max-width: 1240px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+<li style="padding: 18px 20px; border-radius: 16px; background: #ffffff; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; font-size: 26px; line-height: 1.2">{{s.v}}</span><span style="font-size: 14px; color: #2f6366">{{s.l}}</span></li>
+</sc-for>
+</ul>
+</section>
+
+<section class="ro-dots-light" style="background-color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #ffffff; border: 1px solid rgba(28,74,77,0.10); display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">The problem</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">{{problem}}</p>
+</div>
+<div style="padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #ffffff; border: 1px solid rgba(28,74,77,0.10); display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Constraints</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">{{constraints}}</p>
+</div>
+</div>
+</section>
+
+<section style="background: #f5faf9; border-top: 1px solid rgba(28,74,77,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">What I did</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">How it’s built</h2>
+<p style="margin: 0; color: #2f6366">Select a stage to see what it does and the design decision behind it.</p>
+</div>
+<div role="tablist" aria-label="Build stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="5">
+<button role="tab" aria-selected="{{s.selected}}" onClick="{{s.pick}}" style="min-height: 92px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 16px 18px; border-radius: 20px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; text-align: left">
+<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{s.sub}}">step {{s.num}}</span>
+<span style="font-weight: 500; font-size: 18px">{{s.name}}</span>
+</button>
+</sc-for>
+</div>
+<div role="tabpanel" class="ro-fade" style="display: flex; flex-wrap: wrap; gap: 24px; padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #ffffff; border: 1px solid rgba(28,74,77,0.08)">
+<div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-weight: 500; font-size: 24px">{{stage.name}}</h3>
+<p style="margin: 0; color: #2f6366">{{stage.what}}</p>
+</div>
+<div style="flex: 1 1 280px; padding: 18px 20px; border-radius: 16px; background: #0b1f20; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 12px; color: #b0eed3">design decision</p>
+<p style="margin: 0; font-size: 16px">{{stage.why}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; background: #1c4a4d; color: #ffffff">
+<div aria-hidden="true" class="ro-dots" style="position: absolute; inset: 0; pointer-events: none"></div>
+<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; pointer-events: none">
+<path d="M0 420L220 360L420 400L640 330L860 380L1080 300L1300 350L1440 310" stroke="rgba(98,215,184,0.2)" stroke-width="1" fill="none"></path>
+<path class="ro-flow" d="M0 420L220 360L420 400L640 330L860 380L1080 300L1300 350L1440 310" stroke="#62d7b8" stroke-width="1.5" fill="none" opacity="0.6" style="animation-duration: 9s"></path>
+<circle cx="220" cy="360" r="4" fill="#62d7b8"></circle><circle class="ro-pulse" cx="640" cy="330" r="5" fill="#ffcb99"></circle><circle cx="1080" cy="300" r="5" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="1300" cy="350" r="4" fill="#62d7b8" style="animation-delay: 1s"></circle>
+</svg>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b0eed3">{{outEyebrow}}</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em; color: #ffffff">{{outTitle}}</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{outputs}}" as="o" hint-placeholder-count="3">
+<div style="padding: 26px; border-radius: 20px; background: rgba(11,31,32,0.72); border: 1px solid rgba(98,215,184,0.22); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; color: {{o.c}}">{{o.tag}}</span>
+<h3 style="margin: 0; font-weight: 500; font-size: 20px; color: #ffffff">{{o.name}}</h3>
+<p style="margin: 0; font-size: 15px; color: #c9dcdc">{{o.desc}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Evaluation</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">{{evalTitle}}</h2>
+<div style="overflow-x: auto; border-radius: 20px; border: 1px solid rgba(28,74,77,0.14)">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="text-align: left; background: #0b1f20; color: #ffffff">
+<th scope="col" style="padding: 14px 22px; font-weight: 500">Check</th>
+<th scope="col" style="padding: 14px 22px; font-weight: 500">Applied to</th>
+<th scope="col" style="padding: 14px 22px; font-weight: 500">How</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{evals}}" as="e" hint-placeholder-count="3">
+<tr><td style="padding: 14px 22px; border-top: 1px solid rgba(28,74,77,0.08); font-weight: 500">{{e.check}}</td><td style="padding: 14px 22px; border-top: 1px solid rgba(28,74,77,0.08)">{{e.set}}</td><td style="padding: 14px 22px; border-top: 1px solid rgba(28,74,77,0.08); color: #2f6366">{{e.how}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 24px">
+<div style="padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #e8f7f6; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-weight: 500; font-size: 24px">Outcome</h3>
+<p style="margin: 0">{{outcome}}</p>
+</div>
+<div style="padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #f2f4f9; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-weight: 500; font-size: 24px">What I took from it</h3>
+<p style="margin: 0">{{lesson}}</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px, 4vw, 48px) 96px">
+<a href="{{next.href}}" class="ro-dots" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; max-width: 1240px; margin: 0 auto; padding: clamp(28px, 4vw, 48px); border-radius: 28px; background-color: #0b1f20; color: #ffffff; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b0eed3">Next case study</span><span style="font-weight: 500; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; max-width: 28ch">{{next.title}}</span></span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c4a4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></span>
+</a>
+</section>
+
+<footer style="border-top: 1px solid rgba(28,74,77,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #567a7c">
+<span>Richard Odhiambo, AI engineer in Nairobi.</span>
+<a href="Main.dc.html">Back to home</a>
+</div>
+</footer>
+
+<div class="ro-cur" aria-hidden="true" style="position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: {{curOpacity}}">
+<div class="ro-ring" style="position: absolute; left: 0; top: 0; width: {{ringSize}}px; height: {{ringSize}}px; margin: {{ringOffset}}px 0 0 {{ringOffset}}px; border-radius: 50%; border: 1.5px solid #27bbaf; background: {{ringFill}}; transform: translate({{cx}}px, {{cy}}px)"></div>
+<div style="position: absolute; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #27bbaf; transform: translate({{cx}}px, {{cy}}px)"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  data() {
+    return {
+      key: 'est', accent: '#a5c6ff',
+      eyebrow: 'Case study: data and MCP',
+      title: 'An estimation app built on how past projects actually ran',
+      lead: 'A deployed estimation application that calculates staffing, timelines, revenue, margin and contingency from a governed library of scope items.',
+      meta: [['Year', '2026'], ['Stack', 'Salesforce, data modelling, MCP'], ['Built on', '360+ quotes'], ['Plus', '16,000+ schedule rows']],
+      stats: [['360+', 'historical quotes analysed'], ['16,000+', 'weekly schedule rows behind the staffing model'], ['5', 'outputs per estimate: staffing, timeline, revenue, margin, contingency']],
+      problem: 'Estimates built from a blank spreadsheet depend on whoever builds them, and rarely reflect how similar projects actually ran.',
+      constraints: 'Estimates had to start from governed scope items and real delivery history.',
+      stages: [
+        ['Analyse', 'Studied 360+ historical quotes and 16,000+ weekly schedule rows.', 'Start from how past projects actually ran, not from assumptions.'],
+        ['Model', 'Designed a governed scope-item data model.', 'Every estimate line points to an approved scope item.'],
+        ['Calculate', 'Computes staffing plans, timelines, revenue, margin, contingency and role-based effort.', 'Calculations live in the application, so results are consistent.'],
+        ['Connect', 'Exposes the scope library to agents through an MCP integration.', 'Agents query governed data directly instead of copies.'],
+        ['Deploy', 'Built and deployed as an internal application for presales teams.', 'One source of truth for every estimate.']
+      ],
+      outEyebrow: 'Outputs', outTitle: 'What every estimate includes',
+      outputs: [['staffing', '#a5c6ff', 'Staffing plan', 'Role-based effort laid out week by week.'], ['timeline', '#62d7b8', 'Project timeline', 'The delivery schedule implied by the scope and staffing.'], ['financials', '#ffcb99', 'Revenue, margin and contingency', 'The commercial view of the estimate, calculated from the same data.']],
+      evalTitle: 'How it is grounded',
+      evals: [['Historical quotes', '360+ quotes', 'Analysed to shape the scope items and effort'], ['Delivery history', '16,000+ weekly schedule rows', 'Used to ground the staffing model in how projects ran'], ['Governed scope items', 'Every estimate line', 'Estimates can only use approved scope items']],
+      outcome: 'A deployed estimation application where every estimate starts from governed scope items and historical delivery data.',
+      lesson: 'Good data modelling did more for estimate quality than any formula. Once scope items were governed, the calculations became straightforward.',
+      codeA: ['quotes = load(historical_quotes)', 'rows = load(weekly_schedules)', 'items = scope_library.governed()', 'for line in estimate.lines:', '    assert line.item in items', 'staffing = plan(effort_by_role)', 'timeline = schedule(staffing)', 'margin = revenue - cost'],
+      codeB: ['{ "tool": "scope_library.search" }', 'contingency = risk_buffer(scope)', 'revision = estimate.save()', 'mcp.serve(scope_library)', 'effort = sum(role.hours)', 'compare(estimate, quotes)', 'log.span("calc", ok=True)', 'report.render(estimate)']
+    };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const d = this.data();
+    const CASES = [['org', 'Org assessment', 'CaseStudy-OrgAssessment.dc.html', 'A Salesforce org assessment agent that traces every figure'], ['risk', 'Risk and readiness', 'CaseStudy-RiskReadiness.dc.html', 'Presales risk and readiness, grounded in evidence'], ['est', 'Estimator', 'CaseStudy-Estimator.dc.html', 'An estimation app built on how past projects actually ran']];
+    const idx = CASES.findIndex((c) => c[0] === d.key);
+    const nx = CASES[(idx + 1) % CASES.length];
+    const navCases = CASES.map((c) => ({ label: c[1], href: c[2], current: c[0] === d.key ? 'page' : 'false', weight: c[0] === d.key ? 600 : 400, line: c[0] === d.key ? '#27bbaf' : 'transparent' }));
+    const cur = st.stage ?? 1;
+    const stages = d.stages.map((s, i) => ({ name: s[0], num: String(i + 1), selected: i === cur, bg: i === cur ? '#1c4a4d' : '#ffffff', fg: i === cur ? '#ffffff' : '#1c4a4d', sub: i === cur ? '#b0eed3' : '#567a7c', border: i === cur ? '#1c4a4d' : 'rgba(28,74,77,0.14)', pick: () => this.setState({ stage: i }) }));
+    const sc = d.stages[cur] || d.stages[0];
+    const hov = !!st.hov;
+    return {
+      accent: d.accent, eyebrow: d.eyebrow, title: d.title, lead: d.lead,
+      meta: d.meta.map((m) => ({ k: m[0], v: m[1] })),
+      stats: d.stats.map((s) => ({ v: s[0], l: s[1] })),
+      problem: d.problem, constraints: d.constraints,
+      stages, stage: { name: sc[0], what: sc[1], why: sc[2] },
+      outEyebrow: d.outEyebrow, outTitle: d.outTitle,
+      outputs: d.outputs.map((o) => ({ tag: o[0], c: o[1], name: o[2], desc: o[3] })),
+      evalTitle: d.evalTitle, evals: d.evals.map((e) => ({ check: e[0], set: e[1], how: e[2] })),
+      outcome: d.outcome, lesson: d.lesson,
+      next: { href: nx[2], title: nx[3] }, navCases,
+      codeA: d.codeA.concat(d.codeA, d.codeA).map((t) => ({ t })), codeB: d.codeB.concat(d.codeB, d.codeB).map((t) => ({ t })),
+      cx: st.cx ?? -100, cy: st.cy ?? -100, curOpacity: st.curOn ? 1 : 0,
+      ringSize: hov ? 56 : 34, ringOffset: hov ? -28 : -17, ringFill: hov ? 'rgba(39,187,175,0.14)' : 'transparent',
+      hx: st.hx ?? 1000, hy: st.hy ?? 220, px: st.px ?? 0, py: st.py ?? 0,
+      onMove: (e) => {
+        const t = e.target && e.target.closest ? e.target.closest('a,button,[role="tab"]') : null;
+        const next = { cx: e.clientX, cy: e.clientY, hov: !!t, curOn: true };
+        const hero = typeof document !== 'undefined' ? document.getElementById('hero') : null;
+        if (hero) {
+          const r = hero.getBoundingClientRect();
+          if (e.clientY >= r.top && e.clientY <= r.bottom) {
+            next.hx = e.clientX - r.left; next.hy = e.clientY - r.top;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduce) { next.px = ((e.clientX - r.left) / r.width - 0.5) * -24; next.py = ((e.clientY - r.top) / r.height - 0.5) * -16; }
+          }
+        }
+        this.setState(next);
+      },
+      onLeave: () => this.setState({ curOn: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

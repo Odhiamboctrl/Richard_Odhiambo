@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Richard Odhiambo, AI Engineer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#185f60;text-underline-offset:3px}a:hover{color:#27bbaf}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #27bbaf;outline-offset:2px}
+@media (pointer:fine){.ro-root,.ro-root *{cursor:none !important}.ro-root input,.ro-root textarea,.ro-root select{cursor:text !important}}
+@media (pointer:coarse){.ro-cur{display:none}}
+.ro-ring{transition:transform .18s cubic-bezier(.2,.8,.2,1),width .22s,height .22s,background .22s}
+@keyframes ro-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ro-marq{to{transform:translateX(-50%)}}
+@keyframes ro-blink{50%{opacity:0}}
+@keyframes ro-flow{to{stroke-dashoffset:-200}}
+@keyframes ro-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ro-rise{to{transform:translateY(-50%)}}
+.ro-step{animation:ro-in .42s cubic-bezier(.2,.8,.2,1) both}
+.ro-fade{animation:ro-in .42s cubic-bezier(.2,.8,.2,1) both}
+.ro-marq{animation:ro-marq 48s linear infinite}
+.ro-cursor{animation:ro-blink 1s steps(1) infinite}
+.ro-flow{stroke-dasharray:6 18;animation:ro-flow 6s linear infinite}
+.ro-pulse{animation:ro-pulse 2.8s ease-in-out infinite}
+.ro-rise{animation:ro-rise 60s linear infinite}
+.ro-dots{background-image:radial-gradient(rgba(98,215,184,.16) 1px,transparent 1.2px);background-size:26px 26px}
+.ro-dots-light{background-image:radial-gradient(rgba(28,74,77,.10) 1px,transparent 1.2px);background-size:26px 26px}
+@media (prefers-reduced-motion:reduce){.ro-step,.ro-fade,.ro-marq,.ro-cursor,.ro-flow,.ro-pulse,.ro-rise{animation:none}.ro-ring{transition:none}}
+</style>
+</helmet>
+<div class="ro-root" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="background: #ffffff; color: #1c4a4d; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100%">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(28,74,77,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1c4a4d">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #1c4a4d; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">RO</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 600; font-size: 16px">Richard Odhiambo</span><span style="font-size: 13px; color: #567a7c">AI Engineer</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; font-size: 15px">
+<a href="#about" style="color: #1c4a4d; text-decoration: none; padding: 10px 0">About</a>
+<a href="#experience" style="color: #1c4a4d; text-decoration: none; padding: 10px 0">Experience</a>
+<a href="#case-studies" style="color: #1c4a4d; text-decoration: none; padding: 10px 0">Case studies</a>
+<a href="#projects" style="color: #1c4a4d; text-decoration: none; padding: 10px 0">Projects</a>
+<a href="#values" style="color: #1c4a4d; text-decoration: none; padding: 10px 0">Values</a>
+<a href="#contact" style="color: #ffffff; background: #1c4a4d; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 500">Get in touch</a>
+</nav>
+</div>
+</header>
+
+<section id="top" style="position: relative; overflow: hidden; background: #0b1f20; color: #ffffff">
+<div aria-hidden="true" class="ro-dots" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-around; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 2.1; color: rgba(176,238,211,0.13); overflow: hidden">
+<ul class="ro-rise" style="list-style: none; margin: 0; padding: 0; white-space: nowrap"><li>const run = await agent.plan(task)</li><li>tools: [crm.query, drive.search]</li><li>eval.trace(figure, source)  // pass</li><li>await gate.approve(write)</li><li>mcp.connect("jira", { mode: "read" })</li><li>score = rules.apply(evidence)</li><li>assert figures.every(hasSource)</li><li>stream.on("tool_result", log)</li><li>const plan = await claude.messages.create(...)</li><li>for (const step of plan.steps) {</li><li>  result = await tools[step.name](step.args)</li><li>}</li><li>const run = await agent.plan(task)</li><li>tools: [crm.query, drive.search]</li><li>eval.trace(figure, source)  // pass</li><li>await gate.approve(write)</li><li>mcp.connect("jira", { mode: "read" })</li><li>score = rules.apply(evidence)</li><li>assert figures.every(hasSource)</li><li>stream.on("tool_result", log)</li><li>const plan = await claude.messages.create(...)</li><li>for (const step of plan.steps) {</li><li>  result = await tools[step.name](step.args)</li><li>}</li></ul>
+<ul class="ro-rise" style="list-style: none; margin: -220px 0 0; padding: 0; white-space: nowrap; animation-duration: 75s"><li>seeded = inject_defects(fixtures, n=12)</li><li>caught = skill.run(seeded).flags</li><li>recall = len(caught) / len(seeded)</li><li>if not traced(figure): mark_unknown()</li><li>draft = stage_write(record, changes)</li><li>await human.review(draft)</li><li>model = tf.keras.Sequential([...])</li><li>risk = model.predict(features)</li><li>SELECT period, SUM(vat) FROM returns</li><li>GROUP BY taxpayer_id</li><li>seeded = inject_defects(fixtures, n=12)</li><li>caught = skill.run(seeded).flags</li><li>recall = len(caught) / len(seeded)</li><li>if not traced(figure): mark_unknown()</li><li>draft = stage_write(record, changes)</li><li>await human.review(draft)</li><li>model = tf.keras.Sequential([...])</li><li>risk = model.predict(features)</li><li>SELECT period, SUM(vat) FROM returns</li><li>GROUP BY taxpayer_id</li></ul>
+<ul class="ro-rise" style="list-style: none; margin: -120px 0 0; padding: 0; white-space: nowrap; animation-duration: 68s"><li>{ "type": "tool_use", "name": "query" }</li><li>{ "type": "tool_result", "ok": true }</li><li>context.add(session_notes)</li><li>citations.require(every_claim)</li><li>output.workbook(findings)</li><li>output.deck(readout)</li><li>retry(backoff=2.0, max=3)</li><li>log.span("eval", passed=True)</li><li>{ "type": "tool_use", "name": "query" }</li><li>{ "type": "tool_result", "ok": true }</li><li>context.add(session_notes)</li><li>citations.require(every_claim)</li><li>output.workbook(findings)</li><li>output.deck(readout)</li><li>retry(backoff=2.0, max=3)</li><li>log.span("eval", passed=True)</li></ul>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: -30px; pointer-events: none; transform: translate({{px}}px, {{py}}px); transition: transform .4s cubic-bezier(.2,.8,.2,1)">
+<svg width="100%" height="100%" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+<path d="M120 140L300 90M120 140L260 300M300 90L480 200M260 300L480 200M480 200L620 80M480 200L700 330M620 80L900 150M700 330L900 150M900 150L1040 280M900 150L1200 120M1040 280L1320 320M1200 120L1320 320M1040 280L1100 520M1100 520L860 560M860 560L700 330M860 560L560 600M560 600L300 620M300 620L140 460M140 460L260 300M1320 320L1100 520" stroke="rgba(98,215,184,0.22)" stroke-width="1" fill="none"></path>
+<g stroke="#62d7b8" stroke-width="1.5" fill="none" opacity="0.7">
+<path class="ro-flow" d="M120 140L260 300L480 200L700 330L900 150L1200 120L1320 320"></path>
+<path class="ro-flow" d="M300 90L480 200L620 80L900 150L1040 280L1100 520L860 560" style="animation-duration: 8s"></path>
+<path class="ro-flow" d="M140 460L300 620L560 600L860 560L700 330" style="animation-duration: 7s"></path>
+</g>
+<circle cx="120" cy="140" r="4" fill="#62d7b8"></circle><circle cx="300" cy="90" r="3" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="260" cy="300" r="5" fill="#27bbaf"></circle><circle cx="480" cy="200" r="6" fill="#62d7b8"></circle><circle cx="620" cy="80" r="3" fill="#ffcb99"></circle><circle class="ro-pulse" cx="700" cy="330" r="5" fill="#a5c6ff" style="animation-delay: .9s"></circle><circle cx="900" cy="150" r="6" fill="#62d7b8"></circle><circle cx="1040" cy="280" r="4" fill="#27bbaf"></circle><circle class="ro-pulse" cx="1200" cy="120" r="5" fill="#ffcb99" style="animation-delay: 1.6s"></circle><circle cx="1320" cy="320" r="4" fill="#62d7b8"></circle><circle cx="1100" cy="520" r="5" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="860" cy="560" r="4" fill="#62d7b8" style="animation-delay: .4s"></circle><circle cx="560" cy="600" r="3" fill="#27bbaf"></circle><circle cx="300" cy="620" r="4" fill="#a5c6ff"></circle><circle cx="140" cy="460" r="3" fill="#62d7b8"></circle>
+</svg>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at {{hx}}px {{hy}}px, rgba(39,187,175,0.16), transparent 70%)"></div>
+
+<div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 48px) 112px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b0eed3">AI Engineer, Nairobi</p>
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.05; letter-spacing: -0.022em; text-wrap: balance; color: #ffffff">I build AI agents that regulated businesses can trust.</h1>
+<p style="margin: 0; font-size: 19px; color: #d6e4e4; max-width: 34rem">Agentic workflows, MCP integrations and evals on Claude, built for financial services, where every figure has to trace back to its source.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; background: #ffffff; color: #1c4a4d; text-decoration: none; font-weight: 500">Get in touch</a>
+<a href="#case-studies" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); color: #ffffff; text-decoration: none; font-weight: 500">View case studies</a>
+</div>
+<dl style="margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 14px 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14)">
+<div><dt style="font-size: 13px; color: #9fb6b7">Experience</dt><dd style="margin: 0; font-size: 18px; font-weight: 500">3+ years in ML and AI</dd></div>
+<div><dt style="font-size: 13px; color: #9fb6b7">Certified</dt><dd style="margin: 0; font-size: 18px; font-weight: 500">Claude Architect, ISO/IEC 42001</dd></div>
+</dl>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; background: #1c4a4d; color: #ffffff; border-radius: 28px; overflow: hidden; border: 1px solid rgba(98,215,184,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #b0eed3">agent run</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: {{statusColor}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{statusColor}}"></span>{{statusLabel}}</span>
+</div>
+<div role="tablist" aria-label="Choose an agent" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 20px 6px">
+<sc-for list="{{agentTabs}}" as="tab" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{tab.selected}}" onClick="{{tab.pick}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{tab.border}}; background: {{tab.bg}}; color: {{tab.fg}}; font-size: 14px; font-weight: 500">{{tab.label}}</button>
+</sc-for>
+</div>
+<ol aria-live="polite" style="list-style: none; margin: 0; padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 360px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<sc-if value="{{s.visible}}" hint-placeholder-val="{{ true }}">
+<li class="ro-step" style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: #235457">
+<span style="flex: 0 0 66px; font-family: 'DM Mono', monospace; font-size: 12px; color: {{s.color}}; padding-top: 2px">{{s.kind}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'DM Mono', monospace; font-size: 13.5px; overflow-wrap: anywhere">{{s.label}}</span><span style="font-size: 13.5px; color: #c9dcdc; line-height: 1.45">{{s.detail}}</span></span>
+</li>
+</sc-if>
+</sc-for>
+<sc-if value="{{running}}" hint-placeholder-val="{{ false }}">
+<li style="padding: 2px 14px; font-family: 'DM Mono', monospace; color: #b0eed3"><span class="ro-cursor">_</span></li>
+</sc-if>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.12)">
+<p style="margin: 0; font-size: 13px; color: #c9dcdc">Simplified trace of an agent I built. No client data.</p>
+<button onClick="{{replay}}" style="min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #ffffff; font-size: 14px">Replay run</button>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-label="Quick facts" style="overflow: hidden; background: #e8f7f6; border-bottom: 1px solid rgba(28,74,77,0.08)">
+<ul class="ro-marq" style="list-style: none; margin: 0; padding: 18px 0; display: flex; width: max-content; gap: 48px; font-size: 16px; font-weight: 500; white-space: nowrap">
+<li>Rooted in Nairobi</li><li>Working remotely</li><li>Claude and MCP</li><li>Evals before demos</li><li>ISO/IEC 42001 certified</li><li>Built for financial services</li><li>TensorFlow and PyTorch</li><li>Python and SQL</li>
+<li aria-hidden="true">Rooted in Nairobi</li><li aria-hidden="true">Working remotely</li><li aria-hidden="true">Claude and MCP</li><li aria-hidden="true">Evals before demos</li><li aria-hidden="true">ISO/IEC 42001 certified</li><li aria-hidden="true">Built for financial services</li><li aria-hidden="true">TensorFlow and PyTorch</li><li aria-hidden="true">Python and SQL</li>
+</ul>
+</div>
+
+<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px) 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<figure style="flex: 1 1 320px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="aspect-ratio: 4 / 5; border-radius: 28px; background: #f2f4f9; border: 1.5px dashed #c7d3ec; display: flex; align-items: center; justify-content: center; color: #567a7c; font-size: 15px; padding: 16px; text-align: center">[Portrait photo of Richard]</div>
+<figcaption style="font-size: 14px; color: #567a7c">Hi, that’s me.</figcaption>
+</figure>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">About me</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">From fraud models to agents people can audit</h2>
+<p style="margin: 0">I’m an AI engineer with three years in data science, machine learning and AI automation. Today I build Claude skills, Model Context Protocol (MCP) integrations, and the evals that decide when they ship, for a consultancy serving financial services.</p>
+<p style="margin: 0">Before LLMs, I trained TensorFlow and PyTorch models for VAT fraud detection and compliance risk scoring at the Kenya Revenue Authority. Before that, I built data pipelines and statistical models for health research.</p>
+<p style="margin: 0">The part I like most is the gap between a working demo and something a regulated business will rely on: seeded-defect evals, approval gates before any write, and outputs where every number cites its source.</p>
+<ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="padding: 6px 14px; border-radius: 999px; background: #e8f7f6; font-size: 14px; font-weight: 500">Claude</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #e8f7f6; font-size: 14px; font-weight: 500">Claude Code</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #e8f7f6; font-size: 14px; font-weight: 500">Model Context Protocol</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #e8f7f6; font-size: 14px; font-weight: 500">LLM evals</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #e8f7f6; font-size: 14px; font-weight: 500">Multi-agent orchestration</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #f2f4f9; font-size: 14px; font-weight: 500">Python</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #f2f4f9; font-size: 14px; font-weight: 500">SQL</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #f2f4f9; font-size: 14px; font-weight: 500">TensorFlow</li>
+<li style="padding: 6px 14px; border-radius: 999px; background: #f2f4f9; font-size: 14px; font-weight: 500">PyTorch</li>
+</ul>
+</div>
+</section>
+
+<section id="experience" class="ro-dots-light" style="background-color: #f5faf9; border-top: 1px solid rgba(28,74,77,0.08); border-bottom: 1px solid rgba(28,74,77,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 48px) 104px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 42rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Experience</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">Research to data to machine learning to AI engineering</h2>
+<p style="margin: 0; color: #2f6366">Pick a role to see what I did there, the numbers behind it and the tools I used.</p>
+</div>
+</div>
+
+<ol aria-label="Career arc" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px">
+<sc-for list="{{arc}}" as="a" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; background: {{a.bg}}; color: {{a.fg}}; border: 1px solid {{a.border}}">
+<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: {{a.sub}}">{{a.years}}</span>
+<span style="font-weight: 500; font-size: 16px">{{a.name}}</span>
+<span style="height: 4px; border-radius: 999px; background: {{a.bar}}"></span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div role="tablist" aria-label="Roles" aria-orientation="vertical" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="6">
+<button role="tab" aria-selected="{{r.selected}}" onClick="{{r.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 18px; border-radius: 16px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; text-align: left">
+<span style="font-size: 13px; color: {{r.sub}}">{{r.dates}}</span>
+<span style="font-weight: 500; font-size: 17px; line-height: 1.3">{{r.role}}</span>
+<span style="font-size: 14px; color: {{r.sub}}">{{r.org}}</span>
+</button>
+</sc-for>
+</div>
+<div role="tabpanel" class="ro-fade" style="flex: 3 1 560px; min-width: 0; background: #ffffff; border-radius: 28px; border: 1px solid rgba(28,74,77,0.08); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.01em; line-height: 1.15">{{role.role}}</h3>
+<p style="margin: 0; color: #2f6366">{{role.org}}</p>
+</div>
+<p style="margin: 0; font-size: 14px; color: #567a7c; text-align: right">{{role.dates}}<br>{{role.place}}</p>
+</div>
+<p style="margin: 0; padding: 14px 18px; border-radius: 14px; background: #e8f7f6">{{role.summary}}</p>
+<sc-if value="{{role.hasFacts}}" hint-placeholder-val="{{ true }}">
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{role.facts}}" as="f" hint-placeholder-count="3">
+<li style="padding: 14px 16px; border-radius: 14px; background: #0b1f20; color: #ffffff; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; font-size: 22px; color: #b0eed3; line-height: 1.2">{{f.value}}</span><span style="font-size: 13px; color: #c9dcdc; line-height: 1.35">{{f.label}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h4 style="margin: 0; font-weight: 500; font-size: 17px">What I did</h4>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{role.bullets}}" as="b" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; font-size: 16px; color: #2f6366; line-height: 1.55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27bbaf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 3px"><path d="M20 6L9 17l-5-5"></path></svg><span>{{b.text}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h4 style="margin: 0; font-weight: 500; font-size: 17px">Tools</h4>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{role.tools}}" as="t" hint-placeholder-count="5"><li style="padding: 5px 12px; border-radius: 999px; background: #f2f4f9; font-family: 'DM Mono', monospace; font-size: 13px">{{t.name}}</li></sc-for>
+</ul>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 20px; background: #ffffff; border: 1px solid rgba(28,74,77,0.08); display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Certifications</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Claude Certified Architect, Foundations</span><span style="color: #567a7c">Anthropic, 2026</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>ISO/IEC 42001 AI Management Systems</span><span style="color: #567a7c">ISO</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Certified Cloud Practitioner</span><span style="color: #567a7c">AWS</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>HCIA Cloud Services</span><span style="color: #567a7c">Huawei</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Data Analytics Professional</span><span style="color: #567a7c">Google</span></li>
+</ul>
+</div>
+<div style="padding: 24px; border-radius: 20px; background: #ffffff; border: 1px solid rgba(28,74,77,0.08); display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Courses</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Claude Code in Action</span><span style="color: #567a7c">Anthropic Academy, 2026</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Generative AI Essentials</span><span style="color: #567a7c">Moringa School</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Python and Data Analytics Essentials</span><span style="color: #567a7c">Cisco</span></li>
+</ul>
+</div>
+<div style="padding: 24px; border-radius: 20px; background: #ffffff; border: 1px solid rgba(28,74,77,0.08); display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Education and volunteering</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; flex-direction: column"><span>BSc Statistics and Programming, Second Class Upper</span><span style="color: #567a7c">Machakos University, 2017 to 2023</span></li>
+<li style="display: flex; flex-direction: column"><span>Volunteer</span><span style="color: #567a7c">Kenya Red Cross Society, 2018 to 2024</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="case-studies" style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Case studies</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">Selected work</h2>
+<p style="margin: 0; color: #2f6366">The summary is the short version. Open one for the problem, the constraints and what I actually did, or read the full page. Client details are left out.</p>
+</div>
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid {{c.border}}; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">
+<p style="margin: 0; font-size: 14px; color: #567a7c">{{c.meta}}</p>
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; color: #567a7c">{{c.stack}}</p>
+</div>
+<h3 style="margin: 0; font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.01em; max-width: 30ch">{{c.title}}</h3>
+<p style="margin: 0; color: #2f6366; max-width: 46rem">{{c.summary}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{c.stats}}" as="st" hint-placeholder-count="3">
+<li style="padding: 16px 18px; border-radius: 16px; background: #e8f7f6; font-weight: 500; font-size: 16px; line-height: 1.35">{{st.text}}</li>
+</sc-for>
+</ul>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<div class="ro-fade" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; padding-top: 24px; border-top: 1px solid rgba(28,74,77,0.14)">
+<div style="display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-weight: 500; font-size: 18px">Problem</h4><p style="margin: 0; color: #2f6366; font-size: 16px">{{c.problem}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-weight: 500; font-size: 18px">Constraints</h4><p style="margin: 0; color: #2f6366; font-size: 16px">{{c.constraints}}</p></div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-weight: 500; font-size: 18px">What I did</h4>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: #2f6366; font-size: 16px">
+<sc-for list="{{c.did}}" as="d" hint-placeholder-count="4"><li>{{d.text}}</li></sc-for>
+</ul></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-weight: 500; font-size: 18px">Outcome</h4><p style="margin: 0; color: #2f6366; font-size: 16px">{{c.outcome}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-weight: 500; font-size: 18px">What I took from it</h4><p style="margin: 0; color: #2f6366; font-size: 16px">{{c.lesson}}</p></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
+<button onClick="{{c.toggle}}" aria-expanded="{{c.open}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-size: 15px; font-weight: 500">{{c.toggleLabel}}</button>
+<a href="{{c.href}}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px; background: #1c4a4d; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 15px">Open the full case study</a>
+</div>
+</article>
+</sc-for>
+</section>
+
+<section id="systems" class="ro-dots-light" style="background-color: #f2f4f9">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Integrations</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">The systems my agents work in</h2>
+<p style="margin: 0; color: #2f6366">I build and test MCP integrations so agents work from live enterprise data, not pasted context. Pick a system to see what the agents do there and what they’re allowed to change.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-content: start">
+<div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 20px; background: #1c4a4d; color: #ffffff">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#62d7b8" stroke-width="1.5"></circle><circle cx="20" cy="20" r="7" fill="#27bbaf"></circle><path d="M20 2v7M20 31v7M2 20h7M31 20h7" stroke="#62d7b8" stroke-width="1.5" stroke-linecap="round"></path></svg>
+<div><p style="margin: 0; font-weight: 500; font-size: 18px; color: #ffffff">Claude agent</p><p style="margin: 0; font-size: 15px; color: #c9dcdc">Tool use, scripted rules, approval gates and evals</p></div>
+</div>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+<button aria-pressed="{{n.selected}}" onClick="{{n.pick}}" style="min-height: 78px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 14px 18px; border-radius: 20px; border: 1px solid {{n.border}}; background: {{n.bg}}; text-align: left">
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 16px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{n.dot}}"></span>{{n.name}}</span>
+<span style="font-size: 13px; color: #567a7c">{{n.kind}}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 320px; min-width: 0; padding: 28px; border-radius: 28px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; color: #185f60">mcp://{{node.slug}}</p>
+<h3 style="margin: 0; font-weight: 500; font-size: 26px; letter-spacing: -0.01em">{{node.name}}</h3>
+<p style="margin: 0; color: #2f6366">{{node.desc}}</p>
+<p style="margin: 0; font-size: 15px; padding: 12px 14px; border-radius: 12px; background: #e8f7f6"><span style="font-weight: 600">Allowed: </span>{{node.access}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects" style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 42rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">More projects</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">Agents, pipelines and models</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button onClick="{{prev}}" aria-label="Previous project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c4a4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="min-width: 64px; text-align: center; font-size: 15px; color: #567a7c">{{slideLabel}}</span>
+<button onClick="{{next}}" aria-label="Next project" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c4a4d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+<article aria-live="polite" style="display: flex; flex-wrap: wrap; background: #ffffff; border-radius: 28px; overflow: hidden; border: 1px solid rgba(28,74,77,0.08)">
+<div class="ro-dots" style="flex: 1 1 380px; min-height: 320px; background-color: #0b1f20; display: flex; align-items: center; justify-content: center; padding: 32px; position: relative; overflow: hidden">
+<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0">
+<path d="M20 260L110 210L200 250L290 190L380 230M110 210L150 120L260 90L290 190M20 60L150 120" stroke="rgba(98,215,184,0.25)" stroke-width="1" fill="none"></path>
+<path class="ro-flow" d="M20 260L110 210L150 120L260 90L290 190L380 230" stroke="#62d7b8" stroke-width="1.5" fill="none" opacity="0.6"></path>
+<circle cx="110" cy="210" r="4" fill="#62d7b8"></circle><circle class="ro-pulse" cx="150" cy="120" r="5" fill="#a5c6ff"></circle><circle cx="260" cy="90" r="4" fill="#ffcb99"></circle><circle class="ro-pulse" cx="290" cy="190" r="5" fill="#27bbaf" style="animation-delay: 1s"></circle><circle cx="200" cy="250" r="3" fill="#62d7b8"></circle>
+</svg>
+<div style="position: relative; width: 100%; max-width: 400px; border-radius: 16px; background: #1c4a4d; border: 1px solid rgba(98,215,184,0.25); overflow: hidden">
+<div style="display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1)" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 50%; background: #ffcb99"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #62d7b8"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #a5c6ff"></span></div>
+<pre style="margin: 0; padding: 18px 18px 20px; font-family: 'DM Mono', monospace; font-size: 13.5px; line-height: 1.8; color: #e8f7f6; white-space: pre-wrap">{{proj.code}}</pre>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; color: #567a7c">{{proj.when}}</span>
+<h3 style="margin: 0; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; line-height: 1.15">{{proj.title}}</h3>
+<div style="padding: 14px 16px; border-radius: 14px; background: #f5faf9"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">The problem</p><p style="margin: 4px 0 0; font-size: 16px">{{proj.problem}}</p></div>
+<p style="margin: 0; color: #2f6366; font-size: 16px">{{proj.body}}</p>
+<p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 13px; color: #567a7c">{{proj.stack}}</p>
+</div>
+</article>
+<div role="group" aria-label="Choose a project" style="display: flex; justify-content: center; gap: 4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+<button onClick="{{d.pick}}" aria-label="{{d.label}}" aria-current="{{d.current}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: {{d.w}}; height: 8px; border-radius: 999px; background: {{d.color}}"></span></button>
+</sc-for>
+</div>
+</section>
+
+<section id="values" style="background: #e8f7f6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 44rem">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #185f60">Values</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.01em">How I build every agent</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="padding: 28px; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#185f60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><h3 style="margin: 0; font-weight: 500; font-size: 20px">Evals decide when it ships</h3><p style="margin: 0; font-size: 16px; color: #2f6366">Seeded-defect evals, backtests and crosswalks against real project files before a skill reaches anyone.</p></div>
+<div style="padding: 28px; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#185f60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><h3 style="margin: 0; font-weight: 500; font-size: 20px">A person approves every write</h3><p style="margin: 0; font-size: 16px; color: #2f6366">Agents stage changes. Nothing reaches a CRM, a backlog or a client file until someone approves that exact write.</p></div>
+<div style="padding: 28px; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#185f60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><h3 style="margin: 0; font-weight: 500; font-size: 20px">Every figure has a source</h3><p style="margin: 0; font-size: 16px; color: #2f6366">Outputs cite the record, file or transcript moment behind each number. If it can’t be traced, it’s marked unknown.</p></div>
+<div style="padding: 28px; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#185f60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><h3 style="margin: 0; font-weight: 500; font-size: 20px">Client data stays out</h3><p style="margin: 0; font-size: 16px; color: #2f6366">Every package is swept for client information before release, following ISO/IEC 42001 practice.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="position: relative; overflow: hidden; background: #0b1f20; color: #ffffff">
+<div aria-hidden="true" class="ro-dots" style="position: absolute; inset: 0; pointer-events: none"></div>
+<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; pointer-events: none">
+<path d="M760 80L940 160L1120 90L1300 200L1380 380M940 160L1000 340L1180 420L1300 200M1000 340L860 480L1060 560L1180 420M860 480L700 400" stroke="rgba(98,215,184,0.2)" stroke-width="1" fill="none"></path>
+<path class="ro-flow" d="M700 400L860 480L1000 340L940 160L1120 90L1300 200L1380 380" stroke="#62d7b8" stroke-width="1.5" fill="none" opacity="0.6"></path>
+<circle cx="940" cy="160" r="5" fill="#62d7b8"></circle><circle class="ro-pulse" cx="1120" cy="90" r="4" fill="#ffcb99"></circle><circle cx="1300" cy="200" r="5" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="1000" cy="340" r="6" fill="#27bbaf" style="animation-delay: .8s"></circle><circle cx="1180" cy="420" r="4" fill="#62d7b8"></circle><circle cx="860" cy="480" r="4" fill="#a5c6ff"></circle><circle class="ro-pulse" cx="1060" cy="560" r="4" fill="#62d7b8" style="animation-delay: 1.5s"></circle>
+</svg>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 48px) 48px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b0eed3">Get in touch</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em; color: #ffffff">Building agents for a regulated business? Let’s talk.</h2>
+<p style="margin: 0; color: #d6e4e4; max-width: 30rem">Hiring for agentic AI, MCP or evals, or want a careful second opinion on an AI workflow? Tell me what you’re working on.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px">
+<span style="font-size: 14px; color: #b0eed3">Prefer email?</span>
+<a href="mailto:richardodhiambo1099@gmail.com" style="color: #ffffff; font-size: 20px; font-weight: 500; word-break: break-all">richardodhiambo1099@gmail.com</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px">
+<a href="https://linkedin.com/in/richard-odhiambo" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); color: #ffffff; text-decoration: none">LinkedIn</a>
+<a href="#cv" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); color: #ffffff; text-decoration: none">Download CV</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #ffffff; color: #1c4a4d; border-radius: 28px; padding: clamp(24px, 3vw, 36px)">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 380px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<h3 style="margin: 0; font-weight: 500; font-size: 26px">Message sent</h3>
+<p style="margin: 0; color: #2f6366">Thanks. I’ll reply by email.</p>
+<button onClick="{{reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-weight: 500">Send another</button>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Your name<input type="text" autocomplete="name" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Email address<input type="email" autocomplete="email" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">What it’s about (optional)<select style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-size: 16px"><option>Select a topic</option><option>Full-time role</option><option>Contract or freelance</option><option>AI workflow review</option><option>Speaking</option><option>Something else</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Your message<textarea rows="4" style="padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(28,74,77,0.28); background: #ffffff; font-size: 16px; resize: vertical"></textarea></label>
+<button onClick="{{send}}" style="min-height: 50px; border-radius: 999px; border: 0; background: #1c4a4d; color: #ffffff; font-weight: 500; font-size: 16px">Send message</button>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 40px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #d6e4e4">
+<span>Richard Odhiambo, AI engineer in Nairobi.</span>
+<span>Designed with Claude, built with Claude Code.</span>
+</div>
+</section>
+
+<div class="ro-cur" aria-hidden="true" style="position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: {{curOpacity}}">
+<div class="ro-ring" style="position: absolute; left: 0; top: 0; width: {{ringSize}}px; height: {{ringSize}}px; margin: {{ringOffset}}px 0 0 {{ringOffset}}px; border-radius: 50%; border: 1.5px solid #27bbaf; background: {{ringFill}}; transform: translate({{cx}}px, {{cy}}px)"></div>
+<div style="position: absolute; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #27bbaf; transform: translate({{cx}}px, {{cy}}px)"></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+  agents() {
+    return {
+      org: { label: 'Org assessment', steps: [
+        { kind: 'plan', label: 'assess org from scan + live connector', detail: 'Scope the review and pick the checks' },
+        { kind: 'tool', label: 'mcp.org_scan.read(files)', detail: 'Load metadata, code and usage' },
+        { kind: 'tool', label: 'mcp.salesforce.query(org)', detail: 'Read live org state where allowed' },
+        { kind: 'compute', label: 'python: findings and sizing', detail: 'Numbers come from code, not the model' },
+        { kind: 'eval', label: 'trace_check(figures, sources)', detail: 'Every figure matched to its file' },
+        { kind: 'gate', label: 'await reviewer approval', detail: 'Nothing is shared before sign-off' },
+        { kind: 'output', label: 'workbook, deck, command centre', detail: 'Three deliverables from one run' }
+      ]},
+      risk: { label: 'Risk and readiness', steps: [
+        { kind: 'plan', label: 'assess delivery risk', detail: 'Pick the evidence each rule needs' },
+        { kind: 'tool', label: 'mcp.crm.get(opportunity)', detail: 'Deal, products and stakeholders' },
+        { kind: 'tool', label: 'mcp.drive.search(discovery)', detail: 'Session notes and documents' },
+        { kind: 'compute', label: 'apply scripted rules', detail: 'Rules decide, the model explains' },
+        { kind: 'eval', label: 'cite_source(every rating)', detail: 'Unsupported ratings marked unknown' },
+        { kind: 'gate', label: 'stage results for approval', detail: 'No write until the owner approves' },
+        { kind: 'output', label: 'readiness assessment', detail: 'Backtested on live opportunities' }
+      ]},
+      est: { label: 'Estimator', steps: [
+        { kind: 'plan', label: 'estimate an implementation', detail: 'Map scope to governed scope items' },
+        { kind: 'tool', label: 'mcp.scope_library.search()', detail: 'Query the scope library over MCP' },
+        { kind: 'compute', label: 'staffing, timeline, margin', detail: 'Role-based effort by week' },
+        { kind: 'eval', label: 'compare(historical quotes)', detail: '360+ quotes, 16,000+ schedule rows' },
+        { kind: 'output', label: 'estimate ready for review', detail: 'Revenue, margin and staffing plan' }
+      ]}
+    };
+  }
+  roleData() {
+    return [
+      { id: 'ai', stage: 3, role: 'AI Business Analyst', org: 'Zennify, a Salesforce and data consultancy for financial services', dates: 'Mar 2026 to now', place: 'Remote', summary: 'I design, build and test the AI agents, integrations and internal tools that presales and delivery teams use, from solution design through evals, deployment and refinement.',
+        facts: [{ value: '36', label: 'production Claude skills in the shared library I contribute to' }, { value: '360+', label: 'historical quotes analysed for the estimation app' }, { value: '16,000+', label: 'weekly schedule rows behind its staffing model' }],
+        bullets: ['Built and deployed an internal Salesforce estimation application on a governed scope-item data model, calculating staffing plans, project timelines, revenue, margin, contingency and role-based effort.', 'Developed agentic skills for presales and delivery, including risk and readiness assessment, Salesforce org assessments, proposal generation and presales documentation.', 'Built and tested Model Context Protocol integrations connecting AI workflows to Salesforce, Jira, Google Workspace and estimation tools.', 'Built a delivery intelligence workflow that turns project check-ins into structured lessons and remediation insights in a searchable repository.', 'Ran AI-enabled research and prospecting to surface market intelligence, account insights and competitive signals for presales.', 'Ran the full lifecycle on each build: solution design, prototyping, automated test suites, evals, live end-to-end runs, deployment and refinement on user feedback.'],
+        tools: ['Claude', 'Claude Code', 'MCP', 'Python', 'Salesforce', 'Jira', 'Google Workspace', 'Git'] },
+      { id: 'flyrank', stage: 3, role: 'AI Intern (volunteer)', org: 'FlyRank AI', dates: 'Jul to Sep 2026', place: 'Remote', summary: 'A three-month remote volunteer AI internship, held alongside my main role.', facts: [], bullets: ['Volunteer AI intern from July to September 2026, working remotely.'], tools: ['AI tooling'] },
+      { id: 'kra', stage: 2, role: 'Data Scientist', org: 'ICT Authority, deployed to the Kenya Revenue Authority', dates: 'Jan 2025 to Feb 2026', place: 'Nairobi', summary: 'Machine learning for tax compliance on national-scale data, from model training to the dashboards compliance teams used every day.',
+        facts: [{ value: 'National', label: 'scale tax datasets' }, { value: '2', label: 'deep learning frameworks: TensorFlow and PyTorch' }, { value: 'Real-time', label: 'fraud monitoring dashboards' }],
+        bullets: ['Designed, trained and optimised machine learning and deep learning models in TensorFlow and PyTorch for VAT fraud detection, taxpayer behaviour analysis and compliance risk scoring.', 'Built SQL data pipelines and data models for large-scale compliance analytics.', 'Used exploratory data analysis in Python to detect anomalies and behavioural patterns that indicate non-compliance.', 'Delivered real-time fraud monitoring and risk assessment dashboards in Power BI and Apache Superset, used by compliance teams.', 'Partnered with compliance and analytics teams to turn business questions into data science deliverables, improving fraud detection coverage and reporting turnaround.'],
+        tools: ['TensorFlow', 'PyTorch', 'Python', 'SQL', 'Power BI', 'Apache Superset'] },
+      { id: 'alhp', stage: 1, role: 'Data Analyst', org: 'Association of Lung Health Practitioners', dates: 'Apr to Dec 2024', place: 'Nairobi', summary: 'Data pipelines and reporting for a health programme’s monitoring, evaluation and learning.', facts: [],
+        bullets: ['Built an automated ingestion, validation and reporting pipeline for medical abstracts that streamlined monitoring, evaluation and learning workflows.', 'Cleaned, transformed and analysed programme data in Excel, R and SPSS.', 'Built Power BI dashboards that improved visibility of health indicators and stakeholder reporting.', 'Ran post-event surveys and presented findings to internal teams and donors, upholding data security and quality standards.'],
+        tools: ['R', 'SPSS', 'Excel', 'Power BI'] },
+      { id: 'kemri', stage: 0, role: 'Research Assistant', org: 'Kenya Medical Research Institute', dates: 'Sep 2023 to Mar 2024', place: 'Kenya', summary: 'Statistical analysis for malaria surveillance research.', facts: [],
+        bullets: ['Cleaned, validated and analysed epidemiological and laboratory malaria datasets to support disease surveillance research.', 'Performed statistical modelling, trend analysis and hypothesis testing with multidisciplinary teams to inform malaria transmission research and public health interventions.'],
+        tools: ['STATA', 'SPSS'] }
+    ];
+  }
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reduce = reduce;
+    this.setState({ agent: 'org', step: reduce ? 99 : 0 });
+    this.timer = setInterval(() => {
+      const st = this.state || {};
+      const n = this.agents()[st.agent || 'org'].steps.length;
+      if ((st.step ?? 99) < n) this.setState({ step: (st.step ?? 0) + 1 });
+    }, 800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const st = this.state || {};
+    const A = this.agents();
+    const agentId = st.agent || 'org';
+    const list = A[agentId].steps;
+    const step = st.step === undefined ? 99 : st.step;
+    const colors = { plan: '#9fb6b7', tool: '#a5c6ff', compute: '#ffffff', eval: '#62d7b8', gate: '#ffcb99', output: '#b0eed3' };
+    const running = step < list.length;
+    const agentTabs = Object.keys(A).map((id) => ({
+      label: A[id].label, selected: id === agentId,
+      bg: id === agentId ? '#ffffff' : 'transparent', fg: id === agentId ? '#1c4a4d' : '#ffffff', border: id === agentId ? '#ffffff' : 'rgba(255,255,255,0.35)',
+      pick: () => this.setState({ agent: id, step: this.reduce ? 99 : 0 })
+    }));
+    const steps = list.map((s, i) => ({ ...s, visible: i < step, color: colors[s.kind] }));
+
+    const R = this.roleData();
+    const roleId = st.role || 'ai';
+    const curRole = R.find((r) => r.id === roleId) || R[0];
+    const roles = R.map((r) => {
+      const on = r.id === roleId;
+      return { ...r, selected: on, bg: on ? '#1c4a4d' : '#ffffff', fg: on ? '#ffffff' : '#1c4a4d', sub: on ? '#c9dcdc' : '#567a7c', border: on ? '#1c4a4d' : 'rgba(28,74,77,0.14)', pick: () => this.setState({ role: r.id }) };
+    });
+    const ARC = [{ name: 'Research', years: '2023' }, { name: 'Data analysis', years: '2024' }, { name: 'Machine learning', years: '2025' }, { name: 'AI engineering', years: '2026 to now' }];
+    const arc = ARC.map((a, i) => {
+      const on = i === curRole.stage, past = i < curRole.stage;
+      return { ...a, bg: on ? '#0b1f20' : '#ffffff', fg: on ? '#ffffff' : '#1c4a4d', sub: on ? '#b0eed3' : '#567a7c', border: on ? '#0b1f20' : 'rgba(28,74,77,0.14)', bar: on ? '#62d7b8' : (past ? '#27bbaf' : '#d6e4e4') };
+    });
+    const role = { ...curRole, hasFacts: curRole.facts.length > 0, bullets: curRole.bullets.map((t) => ({ text: t })), tools: curRole.tools.map((t) => ({ name: t })) };
+
+    const C = [
+      { id: 'org', href: 'CaseStudy-OrgAssessment.dc.html', meta: 'Agents, MCP and evals, 2026', stack: 'Claude, MCP, Python', title: 'A Salesforce org assessment agent that traces every figure', summary: 'Turns org scan files and a live MCP connector into a scope assessment workbook, an interactive readout deck and an org command centre.', stats: ['Tested across 7 org scans', '3 deliverables from one run', 'Every figure traced to its source'], problem: 'Assessing an inherited Salesforce org means turning a large scan export into findings, sizing and a readout for the client. Done by hand it is slow, and one wrong number undermines the whole assessment.', constraints: 'Every figure had to come from the scan files, never from the model, and no client org data could leave the engagement.', did: ['Built a Claude agent that reads org scan files and, where available, a live MCP connector', 'Moved every count and score into Python so the model writes findings, not numbers', 'Added a QA layer that checks each figure against the source it names', 'Shipped three outputs from one run: a scope workbook, a readout deck and an org command centre'], outcome: 'One repeatable run produces all three assessment deliverables, and every number in them traces back to the scan it came from.', lesson: 'Keep the numbers out of the model. Once every count lived in code and every figure had to name its source, review shifted from checking arithmetic to judging findings.' },
+      { id: 'risk', href: 'CaseStudy-RiskReadiness.dc.html', meta: 'Agents and evals, 2026', stack: 'Claude, MCP, scripted rules', title: 'Presales risk and readiness, grounded in evidence', summary: 'An evidence-grounded assessment of delivery risk for presales opportunities, with scripted rules, approval gates and a cited source for every rating.', stats: ['Backtested on live opportunities', 'Accuracy, latency and token cost measured', 'Demoed to the sales team'], problem: 'Delivery risk on a new deal is easy to miss when the evidence is scattered across CRM records, discovery notes and documents.', constraints: 'Ratings had to rest on evidence already on file, and nothing could be written back without the owner’s approval.', did: ['Encoded the readiness rules as scripts, with the model writing the rationale', 'Pulled evidence from the CRM and discovery notes, citing a source for every rating', 'Added an approval gate before any result is recorded', 'Backtested on live opportunities, measuring accuracy, latency and token usage'], outcome: 'A repeatable assessment that the sales team has seen demoed, with every rating linked to the evidence behind it.', lesson: 'Rules should decide and the model should explain. Scripted rules made results consistent, and the model’s job became making them readable.' },
+      { id: 'est', href: 'CaseStudy-Estimator.dc.html', meta: 'Data and MCP, 2026', stack: 'Salesforce, data modelling, MCP', title: 'An estimation app built on how past projects actually ran', summary: 'Calculates staffing plans, timelines, revenue, margin, contingency and role-based effort from a governed library of scope items.', stats: ['360+ historical quotes analysed', '16,000+ weekly schedule rows', 'Revenue, margin and staffing per estimate'], problem: 'Estimates built from a blank spreadsheet depend on whoever builds them, and rarely reflect how similar projects actually ran.', constraints: 'Estimates had to start from governed scope items and real delivery history.', did: ['Analysed 360+ historical quotes and 16,000+ weekly schedule rows', 'Designed a governed scope-item data model', 'Calculated staffing, timelines, revenue, margin, contingency and role-based effort', 'Connected it to agents through an MCP integration'], outcome: 'A deployed estimation application where every estimate starts from governed scope items and historical delivery data.', lesson: 'Good data modelling did more for estimate quality than any formula. Once scope items were governed, the calculations became straightforward.' }
+    ];
+    const openCase = st.openCase || null;
+    const cases = C.map((c) => ({
+      ...c, open: c.id === openCase,
+      border: c.id === openCase ? '#27bbaf' : 'rgba(28,74,77,0.08)',
+      toggleLabel: c.id === openCase ? 'Show less' : 'Read the summary',
+      stats: c.stats.map((t) => ({ text: t })), did: c.did.map((t) => ({ text: t })),
+      toggle: () => this.setState({ openCase: c.id === openCase ? null : c.id })
+    }));
+
+    const N = [
+      { id: 'salesforce', name: 'Salesforce', kind: 'CRM and projects', desc: 'Opportunities, projects and org metadata feed presales and delivery agents, from estimates to org assessments.', access: 'Reads by default. Any write is staged for approval.' },
+      { id: 'jira', name: 'Jira', kind: 'Delivery backlog', desc: 'Stories, sprints and defects let delivery agents work from the live backlog instead of a pasted export.', access: 'Read only.' },
+      { id: 'google', name: 'Google Workspace', kind: 'Drive, Docs, Sheets', desc: 'Project documents ground the agents, and approved outputs land back in Drive or Sheets.', access: 'Reads freely. Writes only after approval.' },
+      { id: 'slack', name: 'Slack', kind: 'Team context', desc: 'Channel and thread history gives status and catch-up workflows the context behind the numbers.', access: 'Reads. Posts only as drafts.' },
+      { id: 'custom', name: 'Custom MCP servers', kind: 'Internal tools', desc: 'MCP servers over internal data, such as a scope library, so agents query governed data directly instead of copies.', access: 'Changes made only on request, never silently.' }
+    ];
+    const nodeId = st.node || 'salesforce';
+    const cur = N.find((n) => n.id === nodeId) || N[0];
+    const nodes = N.map((n) => ({
+      ...n, selected: n.id === nodeId,
+      bg: n.id === nodeId ? '#e8f7f6' : '#ffffff', border: n.id === nodeId ? '#27bbaf' : 'rgba(28,74,77,0.14)', dot: n.id === nodeId ? '#27bbaf' : '#9fb6b7',
+      pick: () => this.setState({ node: n.id })
+    }));
+
+    const P = [
+      { title: 'Project lead AI command centre', when: 'Agents and MCP, 2026', problem: 'Project status lives across Salesforce, Slack and Google Drive.', body: 'A read-only command centre that pulls all three together under each viewer’s own credentials, so nobody sees more than their access allows.', stack: 'Salesforce, Slack, Google Drive, MCP', code: 'sources = [salesforce, slack, drive]\nauth = viewer.own_credentials()\nmode = "read_only"\nview = merge(sources, auth)' },
+      { title: 'Delivery lessons-learned workflow', when: 'Agents, 2026', problem: 'Lessons from project check-ins are hard to find when the next team needs them.', body: 'Processes check-ins into structured lessons and remediation insights, kept in a searchable repository for future project teams.', stack: 'Claude, structured extraction', code: 'for checkin in project.checkins:\n    lesson = extract(checkin, schema)\n    lesson.remediation = suggest(lesson)\n    repo.index(lesson)' },
+      { title: 'VAT fraud detection models', when: 'Machine learning, 2025', problem: 'Fraud signals hide in national-scale tax data that compliance teams can’t review by hand.', body: 'Deep learning models for VAT fraud detection, taxpayer behaviour analysis and compliance risk scoring, with real-time monitoring dashboards for compliance teams.', stack: 'TensorFlow, PyTorch, SQL, Superset, Power BI', code: 'model = build_classifier(features)\nmodel.fit(train, validation=holdout)\nrisk = model.predict(period)\nflag(risk, review_queue)' },
+      { title: 'Health programme data pipeline', when: 'Data engineering, 2024', problem: 'Programme reporting depended on manually cleaning medical abstract data.', body: 'An automated ingestion, validation and reporting pipeline that streamlined monitoring, evaluation and learning, with Power BI dashboards for stakeholders.', stack: 'R, SPSS, Excel, Power BI', code: 'abstracts <- ingest(source)\nvalid <- validate(abstracts, rules)\nreport <- summarise(valid)\npublish(report, dashboard)' }
+    ];
+    const slide = st.slide || 0;
+    const go = (i) => this.setState({ slide: (i + P.length) % P.length });
+    const dots = P.map((p, i) => ({ label: 'Project ' + (i + 1) + ' of ' + P.length, current: i === slide ? 'true' : 'false', w: i === slide ? '28px' : '8px', color: i === slide ? '#1c4a4d' : '#9fb6b7', pick: () => go(i) }));
+
+    const hov = !!st.hov;
+    return {
+      agentTabs, steps, running,
+      statusLabel: running ? 'Running' : 'Complete',
+      statusColor: running ? '#ffcb99' : '#62d7b8',
+      replay: () => this.setState({ step: this.reduce ? 99 : 0 }),
+      arc, roles, role,
+      cases,
+      nodes, node: { name: cur.name, desc: cur.desc, access: cur.access, slug: cur.id },
+      proj: P[slide], slideLabel: (slide + 1) + ' of ' + P.length, dots,
+      prev: () => go(slide - 1), next: () => go(slide + 1),
+      sent: !!st.sent, notSent: !st.sent,
+      send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }),
+      cx: st.cx ?? -100, cy: st.cy ?? -100,
+      curOpacity: st.curOn ? 1 : 0,
+      ringSize: hov ? 56 : 34, ringOffset: hov ? -28 : -17,
+      ringFill: hov ? 'rgba(39,187,175,0.14)' : 'transparent',
+      hx: st.hx ?? 900, hy: st.hy ?? 260,
+      px: st.px ?? 0, py: st.py ?? 0,
+      onMove: (e) => {
+        const t = e.target && e.target.closest ? e.target.closest('a,button,[role="tab"],label') : null;
+        const next = { cx: e.clientX, cy: e.clientY, hov: !!t, curOn: true };
+        const hero = typeof document !== 'undefined' ? document.getElementById('top') : null;
+        if (hero) {
+          const r = hero.getBoundingClientRect();
+          if (e.clientY >= r.top && e.clientY <= r.bottom) {
+            next.hx = e.clientX - r.left; next.hy = e.clientY - r.top;
+            if (!this.reduce) { next.px = ((e.clientX - r.left) / r.width - 0.5) * -24; next.py = ((e.clientY - r.top) / r.height - 0.5) * -16; }
+          }
+        }
+        this.setState(next);
+      },
+      onLeave: () => this.setState({ curOn: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

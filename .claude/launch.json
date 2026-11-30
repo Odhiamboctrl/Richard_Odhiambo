@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "export",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-out.mjs", "4173"],
+      "env": { "NEXT_PUBLIC_BASE_PATH": "/Richard_portfolio" },
+      "port": 4173,
+      "url": "http://localhost:4173"
+    }
+  ]
+}

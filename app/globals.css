@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
+/* Design tokens: HANDOFF section 6. Do not add shades. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --z-black: #0b1f20;
+  --z-dark-green: #1c4a4d;
+  --z-dark-teal: #185f60;
+  --z-teal: #27bbaf; /* decorative only, never text */
+  --z-light-teal: #62d7b8;
+  --z-light-green: #b0eed3;
+  --z-white-green: #e8f7f6;
+  --z-surface-tint: #f5faf9;
+  --z-white-purple: #f2f4f9;
+  --z-light-blue: #a5c6ff;
+  --z-light-orange: #ffcb99;
+  --z-ink-700: #2f6366;
+  --z-ink-500: #567a7c;
+  --z-ink-300: #9fb6b7;
+  --z-ink-100: #d6e4e4;
+  --on-dark-muted: #c9dcdc;
+  --step-bg: #235457;
+  --border-subtle: rgba(28, 74, 77, 0.08);
+  --border-default: rgba(28, 74, 77, 0.14);
+  --border-strong: rgba(28, 74, 77, 0.28);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-z-black: var(--z-black);
+  --color-z-dark-green: var(--z-dark-green);
+  --color-z-dark-teal: var(--z-dark-teal);
+  --color-z-teal: var(--z-teal);
+  --color-z-light-teal: var(--z-light-teal);
+  --color-z-light-green: var(--z-light-green);
+  --color-z-white-green: var(--z-white-green);
+  --color-z-surface-tint: var(--z-surface-tint);
+  --color-z-white-purple: var(--z-white-purple);
+  --color-z-light-blue: var(--z-light-blue);
+  --color-z-light-orange: var(--z-light-orange);
+  --color-ink-700: var(--z-ink-700);
+  --color-ink-500: var(--z-ink-500);
+  --color-ink-300: var(--z-ink-300);
+  --color-ink-100: var(--z-ink-100);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-step-bg: var(--step-bg);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --ease-ro: var(--ease);
+  --container-content: 1240px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--z-dark-green);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--z-dark-teal);
+  text-underline-offset: 3px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--z-teal);
+  outline-offset: 2px;
+}
+
+/* Custom cursor: hide the native one only where a fine pointer exists and the cursor is mounted. */
+@media (pointer: fine) {
+  html.ro-has-cursor,
+  html.ro-has-cursor * {
+    cursor: none !important;
+  }
+  html.ro-has-cursor input,
+  html.ro-has-cursor textarea,
+  html.ro-has-cursor select {
+    cursor: text !important;
+  }
+}
+@media (pointer: coarse) {
+  .ro-cur {
+    display: none;
+  }
+}
+.ro-ring {
+  transition:
+    width 0.22s,
+    height 0.22s,
+    margin 0.22s,
+    background 0.22s;
+}
+
+/* Layout helper: 1240px content column with fluid side padding */
+@utility ro-container {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+@utility eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Keyframes (from the design <helmet> blocks) */
+@keyframes ro-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ro-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ro-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ro-flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+@keyframes ro-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ro-rise {
+  to {
+    transform: translateY(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ro-step,
+.ro-fade {
+  animation: ro-in 0.42s var(--ease) both;
+}
+.ro-marq {
+  animation: ro-marq 48s linear infinite;
+}
+.ro-cursor {
+  animation: ro-blink 1s steps(1) infinite;
+}
+.ro-flow {
+  stroke-dasharray: 6 18;
+  animation: ro-flow 6s linear infinite;
+}
+.ro-pulse {
+  animation: ro-pulse 2.8s ease-in-out infinite;
+}
+.ro-rise {
+  animation: ro-rise 60s linear infinite;
+}
+/* Off-screen ambience pauses (toggled by IntersectionObserver) */
+.ro-paused,
+.ro-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Patterns */
+.ro-dots {
+  background-image: radial-gradient(rgba(98, 215, 184, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+.ro-dots-light {
+  background-image: radial-gradient(rgba(28, 74, 77, 0.1) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+/* Reduced motion: every animation stops or shows its final state */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ro-step,
+  .ro-fade,
+  .ro-marq,
+  .ro-cursor,
+  .ro-flow,
+  .ro-pulse,
+  .ro-rise {
+    animation: none;
+  }
+  .ro-ring,
+  .ro-parallax {
+    transition: none !important;
+  }
 }

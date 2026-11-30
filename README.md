@@ -1,36 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Start here
 
-## Getting Started
+This folder is the starting point for Richard Odhiambo's portfolio repository.
 
-First, run the development server:
+1. Create an empty folder, copy everything from this package into it (including the hidden `.github` folder), and run `git init`.
+2. Add your portrait at `public/images/richard-portrait.jpg` and your CV, with the phone number removed, at `public/cv.pdf`.
+3. Open the folder in Claude Code and paste:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   > Read CLAUDE.md and docs/HANDOFF.md in full, then start Phase 1 in plan mode. Stop at the end of each phase for my review.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. When Phase 7 is done, create a public GitHub repository, push to `main`, and set **Settings → Pages → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Claude Code will replace this README with the project README in Phase 7.
