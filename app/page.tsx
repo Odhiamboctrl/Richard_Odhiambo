@@ -2,7 +2,6 @@ import About from "@/components/About";
 import CaseStudyCards from "@/components/CaseStudyCard";
 import ContactSection from "@/components/ContactSection";
 import ExperienceExplorer from "@/components/ExperienceExplorer";
-import FactsMarquee from "@/components/FactsMarquee";
 import Hero from "@/components/Hero";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import SiteHeader from "@/components/SiteHeader";
@@ -19,7 +18,6 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <FactsMarquee />
         <About />
         <ExperienceExplorer />
 

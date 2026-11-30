@@ -22,6 +22,11 @@ for (const route of ROUTES) {
   });
 }
 
+test("facts strip is removed", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByRole("region", { name: "Quick facts" })).toHaveCount(0);
+});
+
 test("unknown route serves the 404 page", async ({ page }) => {
   const res = await page.goto("does-not-exist/");
   expect(res?.status()).toBe(404);
@@ -155,20 +160,11 @@ test.describe("reduced motion", () => {
   test("console shows every step at once and animations stop", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator("#agent-run-panel li.ro-step")).toHaveCount(7);
-    const anim = await page.locator(".ro-marq").evaluate((e) => getComputedStyle(e).animationName);
+    const anim = await page
+      .locator(".ro-flow")
+      .first()
+      .evaluate((e) => getComputedStyle(e).animationName);
     expect(anim).toBe("none");
-  });
-
-  test("static marquee shows every fact at 375px", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto("./");
-    const items = page.locator(".ro-marq > li:not([aria-hidden])");
-    await expect(items).toHaveCount(8);
-    for (const li of await items.all()) {
-      const box = await li.boundingBox();
-      expect(box!.x).toBeGreaterThanOrEqual(0);
-      expect(box!.x + box!.width).toBeLessThanOrEqual(375);
-    }
   });
 });
 

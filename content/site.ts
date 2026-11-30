@@ -83,19 +83,6 @@ export const consoleCopy = {
   replay: "Replay run",
 };
 
-export const factsLabel = "Quick facts";
-
-export const facts = [
-  "Rooted in Nairobi",
-  "Working remotely",
-  "Claude and MCP",
-  "Evals before demos",
-  "ISO/IEC 42001 certified",
-  "Built for financial services",
-  "TensorFlow and PyTorch",
-  "Python and SQL",
-];
-
 export const about = {
   portraitPlaceholder: "[Portrait photo of Richard]",
   portraitAlt: "Portrait of Richard Odhiambo",

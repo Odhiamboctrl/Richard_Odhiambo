@@ -13,6 +13,18 @@ const ALLOWED = new Set([
   "mcp://", // prefix rendered by SystemsMap before the system id
   "_", // console blinking cursor
 ]);
+// Design copy Richard asked to remove from the site (2026-11-30): the "Quick facts" marquee.
+const REMOVED = new Set([
+  "Quick facts",
+  "Rooted in Nairobi",
+  "Working remotely",
+  "Claude and MCP",
+  "Evals before demos",
+  "ISO/IEC 42001 certified",
+  "Built for financial services",
+  "TensorFlow and PyTorch",
+  "Python and SQL",
+]);
 // Non-copy values in the design data.
 const IGNORE = [/\.dc\.html/, /^#[0-9a-f]{3,8}$/i, /^(org|risk|est|ai|flyrank|kra|alhp|kemri)$/];
 
@@ -90,7 +102,7 @@ for (const file of readdirSync(DESIGN).filter((f) => f.endsWith(".dc.html"))) {
   const html = readFileSync(join(DESIGN, file), "utf8");
   const strings = new Set([...markupStrings(html), ...dataStrings(html)]);
   for (const s of strings) {
-    if (ALLOWED.has(s) || IGNORE.some((re) => re.test(s))) continue;
+    if (ALLOWED.has(s) || REMOVED.has(s) || IGNORE.some((re) => re.test(s))) continue;
     checked++;
     if (!corpus.includes(s)) missing.push(`${file}: ${JSON.stringify(s)}`);
   }
