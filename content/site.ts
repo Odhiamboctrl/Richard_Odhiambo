@@ -26,7 +26,7 @@ export const navCta = { href: "#contact", label: "Get in touch" };
 export const hero = {
   eyebrow: "AI Engineer, Nairobi",
   title: "I build AI agents that regulated businesses can trust.",
-  lead: "Agentic workflows, MCP integrations and evals on Claude, built for financial services, where every figure has to trace back to its source.",
+  lead: "Agentic AI workflows, RAG pipelines, MCP integrations and evals, built for financial services, where every figure has to trace back to its source.",
   primaryCta: { href: "#contact", label: "Get in touch" },
   secondaryCta: { href: "#case-studies", label: "View case studies" },
   facts: [
@@ -90,8 +90,9 @@ export const about = {
   eyebrow: "About me",
   title: "From fraud models to agents people can audit",
   paragraphs: [
-    "I’m an AI engineer with three years in data science, machine learning and AI automation. Today I build Claude skills, Model Context Protocol (MCP) integrations, and the evals that decide when they ship, for a consultancy serving financial services.",
-    "Before LLMs, I trained TensorFlow and PyTorch models for VAT fraud detection and compliance risk scoring at the Kenya Revenue Authority. Before that, I built data pipelines and statistical models for health research.",
+    "I’m an AI and machine learning engineer with more than three years building data, machine learning and AI automation solutions, now focused on agentic AI and AI governance. Today I design and build AI workflows, retrieval-augmented generation (RAG) pipelines, Model Context Protocol (MCP) integrations and the evals that decide when they ship, for a consultancy serving financial services.",
+    "I take each build through the full lifecycle: turning business requirements into architecture and automation logic, prototyping, automated test suites and evals, live end-to-end runs, deployment and refinement on user feedback. Where a process spans several tools, I automate it end to end with RAG pipelines and workflow platforms such as n8n and Zapier.",
+    "Before LLMs, I designed and trained TensorFlow and PyTorch models for VAT fraud detection, taxpayer behaviour analysis and compliance risk scoring on national tax datasets at the Kenya Revenue Authority, and delivered the real-time monitoring dashboards compliance teams relied on. Before that, I built data pipelines and statistical models for health research, from malaria surveillance to programme monitoring and evaluation.",
     "The part I like most is the gap between a working demo and something a regulated business will rely on: seeded-defect evals, approval gates before any write, and outputs where every number cites its source.",
   ],
   /** `tint: "green"` chips use white-green, `"cool"` chips use white-purple */
@@ -166,7 +167,7 @@ export const values = {
     {
       icon: "check",
       title: "Evals decide when it ships",
-      body: "Seeded-defect evals, backtests and crosswalks against real project files before a skill reaches anyone.",
+      body: "Seeded-defect evals, backtests and crosswalks against real project files before a workflow reaches anyone.",
     },
     {
       icon: "shield",

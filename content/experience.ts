@@ -29,7 +29,7 @@ export const roles: Role[] = [
     facts: [
       {
         value: "36",
-        label: "production Claude skills in the shared library I contribute to",
+        label: "production AI workflows in the shared library I contribute to",
       },
       {
         value: "360+",
@@ -42,7 +42,7 @@ export const roles: Role[] = [
     ],
     bullets: [
       "Built and deployed an internal Salesforce estimation application on a governed scope-item data model, calculating staffing plans, project timelines, revenue, margin, contingency and role-based effort.",
-      "Developed agentic skills for presales and delivery, including risk and readiness assessment, Salesforce org assessments, proposal generation and presales documentation.",
+      "Developed AI workflows and agentic solutions for presales and delivery, including risk and readiness assessment, Salesforce org assessments, proposal generation and presales documentation.",
       "Built and tested Model Context Protocol integrations connecting AI workflows to Salesforce, Jira, Google Workspace and estimation tools.",
       "Built a delivery intelligence workflow that turns project check-ins into structured lessons and remediation insights in a searchable repository.",
       "Ran AI-enabled research and prospecting to surface market intelligence, account insights and competitive signals for presales.",

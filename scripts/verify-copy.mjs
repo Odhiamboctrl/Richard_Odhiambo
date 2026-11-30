@@ -13,7 +13,7 @@ const ALLOWED = new Set([
   "mcp://", // prefix rendered by SystemsMap before the system id
   "_", // console blinking cursor
 ]);
-// Design copy Richard asked to remove from the site (2026-11-30): the "Quick facts" marquee.
+// Design copy Richard removed or rewrote (2026-11-30). Starts with the "Quick facts" marquee.
 const REMOVED = new Set([
   "Quick facts",
   "Rooted in Nairobi",
@@ -26,6 +26,14 @@ const REMOVED = new Set([
   "Python and SQL",
   // Footer credit line, removed at Richard's request (2026-11-30).
   "Designed with Claude, built with Claude Code.",
+  // Rewritten at Richard's request (2026-11-30): "AI workflows" instead of "Claude skills",
+  // RAG pipelines added, About copy expanded from his CV.
+  "Agentic workflows, MCP integrations and evals on Claude, built for financial services, where every figure has to trace back to its source.",
+  "I’m an AI engineer with three years in data science, machine learning and AI automation. Today I build Claude skills, Model Context Protocol (MCP) integrations, and the evals that decide when they ship, for a consultancy serving financial services.",
+  "Before LLMs, I trained TensorFlow and PyTorch models for VAT fraud detection and compliance risk scoring at the Kenya Revenue Authority. Before that, I built data pipelines and statistical models for health research.",
+  "Seeded-defect evals, backtests and crosswalks against real project files before a skill reaches anyone.",
+  "production Claude skills in the shared library I contribute to",
+  "Developed agentic skills for presales and delivery, including risk and readiness assessment, Salesforce org assessments, proposal generation and presales documentation.",
 ]);
 // Non-copy values in the design data.
 const IGNORE = [/\.dc\.html/, /^#[0-9a-f]{3,8}$/i, /^(org|risk|est|ai|flyrank|kra|alhp|kemri)$/];
