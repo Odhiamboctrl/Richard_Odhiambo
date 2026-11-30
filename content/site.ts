@@ -90,8 +90,8 @@ export const about = {
   eyebrow: "About me",
   title: "From fraud models to agents people can audit",
   paragraphs: [
-    "I grew from statistical research into AI engineering: malaria surveillance models at the Kenya Medical Research Institute, health data pipelines, then deep learning for VAT fraud detection at the Kenya Revenue Authority. I still treat every output as a claim that needs evidence.",
-    "Now I build AI workflows, RAG pipelines and MCP integrations for financial services, with evals, approval gates and a source behind every number.",
+    "My path runs from statistical research to AI engineering. I began with statistical modelling for malaria surveillance at the Kenya Medical Research Institute, built data pipelines and dashboards for a health programme, then trained TensorFlow and PyTorch models for VAT fraud detection and compliance risk scoring at the Kenya Revenue Authority. That grounding in statistics still shapes how I build: every output is a claim that needs evidence.",
+    "Today I design AI workflows, RAG pipelines and MCP integrations for a consultancy serving financial services, and automate multi-system processes with n8n and Zapier. I take each build from requirements to production, focused on what makes it trustworthy for a regulated business: seeded-defect evals, approval gates before any write, and outputs where every number cites its source.",
   ],
   /** `tint: "green"` chips use white-green, `"cool"` chips use white-purple */
   chips: [
