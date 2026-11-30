@@ -24,5 +24,5 @@ Static Next.js portfolio for an AI engineer, deployed to GitHub Pages.
 - Pointer-driven effects (cursor, hero glow, parallax) use refs and `requestAnimationFrame`, never React state per mouse move.
 - Work in the phases in `docs/HANDOFF.md`. Propose a plan before editing, and commit at the end of each phase.
 - Push policy (updated by Richard, 2026-11-30): commit locally every phase; push a branch only to prove CI, and push `main` only after Richard approves the Phase 7 result. Never create repositories, change repository settings, create accounts or add secrets. Prepare those steps for Richard instead.
-- Deploy target: `Odhis1099/Richard_portfolio`, base path `/Richard_portfolio`, live at `https://odhis1099.github.io/Richard_portfolio/`.
+- Deploy target: `Odhiamboctrl/Richard_Odhiambo`, base path `/Richard_Odhiambo`, live at `https://odhiamboctrl.github.io/Richard_Odhiambo/`. (Renamed from Odhis1099/Richard_portfolio on 2026-11-30.)
 - Plan and decisions: `docs/PLAN.md`. Test against the export with `npm run build && npm test` (served under the base path by `scripts/serve-out.mjs`).

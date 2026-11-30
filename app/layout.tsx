@@ -20,7 +20,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  // Absolute URLs for canonical, OG and Twitter tags (includes the /Richard_portfolio path).
+  // Absolute URLs for canonical, OG and Twitter tags (includes the /Richard_Odhiambo path).
   metadataBase: new URL(`${site.url}/`),
   title: { default: site.title, template: "%s | Richard Odhiambo" },
   description: hero.lead,

@@ -8,7 +8,10 @@ const outline =
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-z-black text-white">
+    <section
+      id="contact"
+      className="relative scroll-mt-28 overflow-hidden bg-z-black text-white lg:scroll-mt-20"
+    >
       <div aria-hidden="true" className="ro-dots pointer-events-none absolute inset-0" />
       <svg
         aria-hidden="true"

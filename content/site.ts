@@ -11,7 +11,7 @@ export const site = {
   locality: "Nairobi",
   country: "Kenya",
   /** Production origin, used for canonical URLs, sitemap and OG tags */
-  url: "https://odhis1099.github.io/Richard_portfolio",
+  url: "https://odhiamboctrl.github.io/Richard_Odhiambo",
 };
 
 export const nav = [
@@ -114,10 +114,16 @@ export const about = {
     { label: "Model Context Protocol", tint: "green" },
     { label: "LLM evals", tint: "green" },
     { label: "Multi-agent orchestration", tint: "green" },
+    // Added at Richard's request (2026-11-30), not in the original design:
+    { label: "RAG pipelines", tint: "green" },
+    { label: "AI workflow automation", tint: "green" },
+    { label: "AI governance", tint: "green" },
     { label: "Python", tint: "cool" },
     { label: "SQL", tint: "cool" },
     { label: "TensorFlow", tint: "cool" },
     { label: "PyTorch", tint: "cool" },
+    { label: "n8n", tint: "cool" },
+    { label: "Zapier", tint: "cool" },
   ] as const,
 };
 

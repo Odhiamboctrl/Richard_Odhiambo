@@ -1,6 +1,6 @@
 # Richard Odhiambo, AI Engineer: portfolio
 
-A static Next.js site deployed to GitHub Pages at **https://odhis1099.github.io/Richard_portfolio/**.
+A static Next.js site deployed to GitHub Pages at **https://odhiamboctrl.github.io/Richard_Odhiambo/**.
 
 - Spec: [`docs/HANDOFF.md`](docs/HANDOFF.md). Build plan and decisions: [`docs/PLAN.md`](docs/PLAN.md).
 - Design source of truth: `docs/design/*.dc.html`. All copy lives in `content/` and is checked against the designs.
@@ -20,7 +20,7 @@ A static Next.js site deployed to GitHub Pages at **https://odhis1099.github.io/
 To build and test exactly as production does (PowerShell):
 
 ```powershell
-$env:NEXT_PUBLIC_BASE_PATH="/Richard_portfolio"; npm run build; npm test
+$env:NEXT_PUBLIC_BASE_PATH="/Richard_Odhiambo"; npm run build; npm test
 ```
 
 `npx playwright install chromium` is needed once before the first `npm test`.
@@ -56,7 +56,7 @@ GitHub Actions: `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pa
 
 ### One-time setup (Richard)
 
-1. Push this repository to `main` on `Odhis1099/Richard_portfolio`.
+1. Push this repository to `main` on `Odhiamboctrl/Richard_Odhiambo`.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Re-run the latest workflow from the **Actions** tab if it ran before Pages was enabled.
 

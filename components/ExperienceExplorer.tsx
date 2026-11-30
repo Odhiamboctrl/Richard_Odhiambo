@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import type { Credential } from "@/content/experience";
 import { arc, certifications, courses, education, roles } from "@/content/experience";
 import { experienceCopy as copy } from "@/content/site";
@@ -32,13 +33,15 @@ function CredentialCard({
 
 export default function ExperienceExplorer() {
   const [idx, setIdx] = useState(0);
+  const wide = useMediaQuery("(min-width: 960px)", true);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const role = roles[idx];
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     let to: number | null = null;
-    if (e.key === "ArrowDown") to = (i + 1) % roles.length;
-    else if (e.key === "ArrowUp") to = (i - 1 + roles.length) % roles.length;
+    // Up/down in the column layout, left/right when the roles form a row on narrow screens.
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") to = (i + 1) % roles.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") to = (i - 1 + roles.length) % roles.length;
     else if (e.key === "Home") to = 0;
     else if (e.key === "End") to = roles.length - 1;
     if (to === null) return;
@@ -50,7 +53,7 @@ export default function ExperienceExplorer() {
   return (
     <section
       id="experience"
-      className="ro-dots-light scroll-mt-20 border-y border-border-subtle bg-z-surface-tint"
+      className="ro-dots-light scroll-mt-28 border-y border-border-subtle bg-z-surface-tint lg:scroll-mt-20"
     >
       <div className="ro-container flex flex-col gap-9 pt-24 pb-[104px]">
         <div className="flex max-w-[42rem] flex-col gap-3.5">
@@ -63,7 +66,7 @@ export default function ExperienceExplorer() {
 
         <ol
           aria-label={copy.arcLabel}
-          className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-2 p-0"
+          className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-2 p-0"
         >
           {arc.map((a, i) => {
             const on = i === role.stage;
@@ -94,8 +97,9 @@ export default function ExperienceExplorer() {
           <div
             role="tablist"
             aria-label={copy.rolesLabel}
-            aria-orientation="vertical"
-            className="flex min-w-0 flex-[1_1_300px] flex-col gap-2"
+            aria-orientation={wide ? "vertical" : "horizontal"}
+            // Narrow screens: one swipeable row of roles so the panel stays close. Wide: the designed column.
+            className="ro-noscrollbar -mx-[clamp(20px,4vw,48px)] flex w-[calc(100%+2*clamp(20px,4vw,48px))] min-w-0 snap-x scroll-px-[clamp(20px,4vw,48px)] flex-row gap-2 overflow-x-auto px-[clamp(20px,4vw,48px)] min-[960px]:mx-0 min-[960px]:w-auto min-[960px]:flex-[1_1_300px] min-[960px]:snap-none min-[960px]:flex-col min-[960px]:overflow-visible min-[960px]:px-0"
           >
             {roles.map((r, i) => {
               const on = i === idx;
@@ -113,7 +117,7 @@ export default function ExperienceExplorer() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setIdx(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`flex flex-col items-start gap-0.5 rounded-2xl border px-[18px] py-4 text-left ${
+                  className={`flex w-[240px] flex-none snap-start flex-col items-start gap-0.5 rounded-2xl border px-[18px] py-4 text-left min-[960px]:w-auto ${
                     on
                       ? "border-z-dark-green bg-z-dark-green text-white"
                       : "border-border-default bg-white text-z-dark-green hover:border-border-strong"
@@ -143,7 +147,7 @@ export default function ExperienceExplorer() {
                 </h3>
                 <p className="m-0 text-ink-700">{role.org}</p>
               </div>
-              <p className="m-0 text-right text-[14px] text-ink-500">
+              <p className="m-0 text-[14px] text-ink-500 sm:text-right">
                 {role.dates}
                 <br />
                 {role.place}

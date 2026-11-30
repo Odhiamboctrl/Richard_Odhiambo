@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// "/Richard_portfolio" on GitHub Pages (set by the deploy workflow); empty locally,
+// "/Richard_Odhiambo" on GitHub Pages (set by the deploy workflow); empty locally,
 // for a <user>.github.io repo, or behind a custom domain.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 

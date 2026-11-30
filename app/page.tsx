@@ -23,7 +23,10 @@ export default function Home() {
         <About />
         <ExperienceExplorer />
 
-        <section id="case-studies" className="ro-container flex scroll-mt-20 flex-col gap-10 py-28">
+        <section
+          id="case-studies"
+          className="ro-container flex scroll-mt-28 flex-col gap-10 py-28 lg:scroll-mt-20"
+        >
           <div className="flex max-w-[44rem] flex-col gap-3.5">
             <p className="eyebrow text-z-dark-teal">{casesCopy.eyebrow}</p>
             <h2 className={h2}>{casesCopy.title}</h2>
@@ -32,7 +35,7 @@ export default function Home() {
           <CaseStudyCards cases={cases} />
         </section>
 
-        <section id="systems" className="ro-dots-light scroll-mt-20 bg-z-white-purple">
+        <section id="systems" className="ro-dots-light scroll-mt-28 bg-z-white-purple lg:scroll-mt-20">
           <div className="ro-container flex flex-col gap-10 py-28">
             <div className="flex max-w-[44rem] flex-col gap-3.5">
               <p className="eyebrow text-z-dark-teal">{systemsCopy.eyebrow}</p>
@@ -43,7 +46,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="ro-container scroll-mt-20 py-28">
+        <section id="projects" className="ro-container scroll-mt-28 py-28 lg:scroll-mt-20">
           <ProjectCarousel />
         </section>
 

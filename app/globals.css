@@ -256,6 +256,14 @@
   animation-play-state: paused !important;
 }
 
+/* Horizontally scrolling rows on small screens (header links, role tabs) */
+.ro-noscrollbar {
+  scrollbar-width: none;
+}
+.ro-noscrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Patterns */
 .ro-dots {
   background-image: radial-gradient(rgba(98, 215, 184, 0.16) 1px, transparent 1.2px);

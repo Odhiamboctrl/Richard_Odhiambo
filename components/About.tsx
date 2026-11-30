@@ -10,7 +10,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="ro-container flex scroll-mt-20 flex-wrap items-start gap-16 pt-28 pb-[88px]"
+      className="ro-container flex scroll-mt-28 flex-wrap items-start gap-16 pt-28 pb-[88px] lg:scroll-mt-20"
     >
       <figure className="m-0 flex min-w-0 flex-[1_1_320px] flex-col gap-2.5">
         {hasPortrait ? (

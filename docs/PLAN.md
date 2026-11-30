@@ -99,3 +99,5 @@ Header, Hero + `AgentRunConsole`, `FactsMarquee`, About (portrait or dashed plac
 ## 4. Push policy
 
 `CLAUDE.md` and HANDOFF say Claude never pushes. Richard has since asked for the site to be pushed and hosted, so: commits happen locally every phase, a branch is pushed at Phase 7 to prove CI, and `main` is pushed once Richard approves the Phase 7 result. `CLAUDE.md` will be updated to record this. Repository settings, Formspree and DNS stay with Richard.
+
+> **Update 2026-11-30:** Richard renamed the account to `odhiamboctrl` and the repository to `Richard_Odhiambo`. The site is now `https://odhiamboctrl.github.io/Richard_Odhiambo/` with base path `/Richard_Odhiambo`. Mentions of `Richard_portfolio` above are the original plan.

@@ -3,7 +3,7 @@ import { ValueIcon } from "./icons";
 
 export default function Values() {
   return (
-    <section id="values" className="scroll-mt-20 bg-z-white-green">
+    <section id="values" className="scroll-mt-28 bg-z-white-green lg:scroll-mt-20">
       <div className="ro-container flex flex-col gap-10 py-28">
         <div className="flex max-w-[44rem] flex-col gap-3.5">
           <p className="eyebrow text-z-dark-teal">{values.eyebrow}</p>
