@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint && prettier --check .",
+    "lint": "node scripts/verify-copy.mjs && eslint && prettier --check .",
     "format": "prettier --write .",
     "serve": "node scripts/serve-out.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "verify:copy": "node scripts/verify-copy.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
