@@ -57,41 +57,55 @@
   --container-content: 1240px;
 }
 
-/* Base */
-html {
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  background: #ffffff;
-  color: var(--z-dark-green);
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-a {
-  color: var(--z-dark-teal);
-  text-underline-offset: 3px;
-}
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-button {
-  cursor: pointer;
-}
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--z-teal);
-  outline-offset: 2px;
+/* Base. Layered so Tailwind utilities always win over these defaults. */
+@layer base {
+  /* The designs were drawn with browser-default sizing: content-box everywhere except buttons and
+     selects. Matching it keeps every padding, flex-basis and the 1240px content column identical. */
+  *,
+  ::before,
+  ::after {
+    box-sizing: content-box;
+  }
+  button,
+  select,
+  ::file-selector-button {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--z-dark-green);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--z-dark-teal);
+    text-underline-offset: 3px;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--z-teal);
+    outline-offset: 2px;
+  }
 }
 
 /* Custom cursor: hide the native one only where a fine pointer exists and the cursor is mounted. */
@@ -111,12 +125,47 @@ textarea:focus-visible,
     display: none;
   }
 }
+.ro-cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+}
+.ro-dot,
 .ro-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+.ro-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--z-teal);
+}
+.ro-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--z-teal);
+  background: transparent;
   transition:
+    transform 0.18s var(--ease),
     width 0.22s,
     height 0.22s,
     margin 0.22s,
     background 0.22s;
+}
+.ro-ring[data-hover="true"] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(39, 187, 175, 0.14);
 }
 
 /* Layout helper: 1240px content column with fluid side padding */
