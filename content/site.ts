@@ -90,10 +90,8 @@ export const about = {
   eyebrow: "About me",
   title: "From fraud models to agents people can audit",
   paragraphs: [
-    "I’m an AI and machine learning engineer with more than three years building data, machine learning and AI automation solutions, now focused on agentic AI and AI governance. Today I design and build AI workflows, retrieval-augmented generation (RAG) pipelines, Model Context Protocol (MCP) integrations and the evals that decide when they ship, for a consultancy serving financial services.",
-    "I take each build through the full lifecycle: turning business requirements into architecture and automation logic, prototyping, automated test suites and evals, live end-to-end runs, deployment and refinement on user feedback. Where a process spans several tools, I automate it end to end with RAG pipelines and workflow platforms such as n8n and Zapier.",
-    "Before LLMs, I designed and trained TensorFlow and PyTorch models for VAT fraud detection, taxpayer behaviour analysis and compliance risk scoring on national tax datasets at the Kenya Revenue Authority, and delivered the real-time monitoring dashboards compliance teams relied on. Before that, I built data pipelines and statistical models for health research, from malaria surveillance to programme monitoring and evaluation.",
-    "The part I like most is the gap between a working demo and something a regulated business will rely on: seeded-defect evals, approval gates before any write, and outputs where every number cites its source.",
+    "I grew from statistical research into AI engineering: malaria surveillance models at the Kenya Medical Research Institute, health data pipelines, then deep learning for VAT fraud detection at the Kenya Revenue Authority. I still treat every output as a claim that needs evidence.",
+    "Now I build AI workflows, RAG pipelines and MCP integrations for financial services, with evals, approval gates and a source behind every number.",
   ],
   /** `tint: "green"` chips use white-green, `"cool"` chips use white-purple */
   chips: [

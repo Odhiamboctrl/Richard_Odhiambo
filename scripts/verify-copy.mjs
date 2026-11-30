@@ -33,6 +33,7 @@ const REMOVED = new Set([
   "Before LLMs, I trained TensorFlow and PyTorch models for VAT fraud detection and compliance risk scoring at the Kenya Revenue Authority. Before that, I built data pipelines and statistical models for health research.",
   "Seeded-defect evals, backtests and crosswalks against real project files before a skill reaches anyone.",
   "production Claude skills in the shared library I contribute to",
+  "The part I like most is the gap between a working demo and something a regulated business will rely on: seeded-defect evals, approval gates before any write, and outputs where every number cites its source.",
   "Developed agentic skills for presales and delivery, including risk and readiness assessment, Salesforce org assessments, proposal generation and presales documentation.",
 ]);
 // Non-copy values in the design data.
